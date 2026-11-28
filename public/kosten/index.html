@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HOT-Rechner – Kostenvergleich nach Konzentration</title>
-<meta name="description" content="Was kostet die Enteisung mit 100/0, 75/25 oder 50/50? Kleiner Rechner für Flugbetriebe – mit dem Hinweis, dass die Konzentration nach OAT, LOUT und Holdover Time gewählt wird, nicht nach dem Preis.">
+<meta name="robots" content="noindex, nofollow">
+<title>HOT-Rechner – 100/0, 75/25, 50/50 im Vergleich</title>
+<meta name="description" content="Holdover Time und Kosten für 100/0, 75/25 und 50/50 nebeneinander – direkt aus den FAA HOT Guidelines Winter 2026-2027. Kosten nur zur Information; die Wahl der Konzentration liegt bei Crew und Enteiser.">
 <style>
 :root{
   color-scheme:dark;
@@ -51,69 +52,236 @@ p{margin:0 0 14px}
 .mix .cost{font:800 1.45rem/1 var(--f-display);text-align:right;align-self:center}
 .mix .sub{color:var(--soft);font-size:14.5px}
 .mix .diff{color:var(--soft);font-size:14.5px;text-align:right}
+.panel h2{font:700 1.05rem/1.2 var(--f-display);margin:0 0 6px}
+.row select{max-width:62%;background:var(--night);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+  font:500 15px/1.3 var(--f-body);padding:9px 10px}
+.row select:focus-visible{outline:2px solid var(--flood);outline-offset:3px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
+.card .ratio{font:600 13px/1 var(--f-mono);letter-spacing:.08em;color:var(--flood)}
+.card .hot{font:800 1.6rem/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.card .hot small{display:block;font:500 12.5px/1.3 var(--f-body);color:var(--soft);margin-top:2px}
+.card .nohot{font:700 1rem/1.3 var(--f-display);color:var(--t1)}
+.card .meta{font-size:13.5px;color:var(--soft)}
+.card .cost{font:800 1.25rem/1 var(--f-display);margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+.card .diff{font-size:13.5px;color:var(--soft)}
+.badge{display:inline-block;font:600 12.5px/1.25 var(--f-body);border-radius:6px;padding:4px 7px}
+.badge.ok{background:#173a2a;color:#9fe3bf}.badge.part{background:#3a3417;color:#f1e08f}.badge.no{background:#3e2116;color:#f7b48a}
+.src{font-size:13px;color:var(--soft);margin:6px 0 0}
+.fn{font-size:13px;color:var(--soft);margin:4px 0 0}
+details.mixd{margin:14px 0}
+details.mixd summary{cursor:pointer;color:var(--soft);font-size:15px}
+.lang{display:flex;gap:2px}.lang button{font:600 12.5px/1 var(--f-mono);letter-spacing:.06em;color:var(--soft);padding:7px 9px;border-radius:6px;border:0;background:none;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--panel);color:var(--flood);box-shadow:0 0 0 1px var(--line)}
+@media (max-width:560px){.bar{flex-wrap:wrap;gap:6px;padding-block:14px}.bar nav{margin-left:0;width:100%;justify-content:space-between;gap:8px;font-size:14px}}
+.nohot small{display:block;font:500 13px/1.35 var(--f-body);color:var(--soft);margin-top:4px}
+@media (max-width:700px){.grid3{grid-template-columns:1fr}.row select{max-width:66%}}
 footer{margin-top:50px;border-top:1px solid var(--line);padding-block:24px 40px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px}
-@media (max-width:560px){.bar nav{display:none}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="bar">
     <a class="logo" href="/"><i aria-hidden="true"></i>HOT-Rechner</a>
-    <nav aria-label="Navigation">
-      <a href="/">Start</a>
-      <a href="/flugbetriebe/">Für Flugbetriebe</a>
-      <a href="/anleitung/">Anleitung</a>
+    <nav aria-label="Navigation" style="align-items:center">
+      <span class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button></span>
+      <a id="touebung" href="/uebung/" data-k="back"></a>
     </nav>
   </header>
 
   <main>
-    <div class="kicker">Für Flugbetriebe · Type II / IV</div>
-    <h1>Was kostet die Mischung?</h1>
-    <p class="lede">Kosten einer Enteisung mit 100/0, 75/25 und 50/50 im Vergleich – mit Ihren eigenen Preisen.</p>
+    <div class="kicker" data-k="kicker"></div>
+    <h1 data-k="h1"></h1>
+    <p class="lede" data-k="lede"></p>
 
-    <div class="warn"><strong>Die Konzentration richtet sich nach OAT, LOUT und benötigter Holdover Time – nicht nach dem Preis.</strong>
-      Verdünnte Mischungen haben kürzere Holdover Times und eine höhere LOUT; 50/50 ist bei Kälte oder starkem Niederschlag oft nicht zulässig.
-      Der Vergleich gilt für Type II und IV; Type I wird nach Gefrierpunkt-Puffer gemischt. Maßgeblich sind die Guidelines und das De-Icing-Programm des Betreibers.</div>
+    <div class="warn"><strong data-k="warn_b"></strong> <span data-k="warn"></span></div>
 
     <div class="panel">
-      <div class="row"><label for="pf">Preis Enteisungsmittel (Konzentrat)</label><div class="in"><input id="pf" type="number" inputmode="decimal" min="0" step="0.1" value="8.31"><span>€/L</span></div></div>
-      <div class="row"><label for="pw">Preis Wasser<br><small style="font-size:13px">inkl. Entsorgung</small></label><div class="in"><input id="pw" type="number" inputmode="decimal" min="0" step="0.01" value="0.68"><span>€/L</span></div></div>
-      <div class="row"><label for="vol">Menge der fertigen Mischung</label><div class="in"><input id="vol" type="number" inputmode="decimal" min="1" step="10" value="450"><span>L</span></div></div>
-      <p class="est">Vorbelegt: Schätzung für ein Geschäftsreiseflugzeug. Tragen Sie Ihre eigenen Preise und Mengen ein.</p>
+      <h2 data-k="conditions"></h2>
+      <div class="row"><label for="ftype" data-k="ftype"></label><select id="ftype"><option value="2">Type II</option><option value="3">Type III</option><option value="4" selected>Type IV</option></select></div>
+      <div class="row"><label for="fluid" data-k="fluid"></label><select id="fluid"></select></div>
+      <div class="row" id="catrow"><label for="cat"><span data-k="cat"></span><br><small style="font-size:13px" data-k="cat_sub"></small></label><select id="cat"><option value="high" selected></option><option value="middle"></option><option value="low"></option></select></div>
+      <div class="row"><label for="oat" data-k="oat"></label><div class="in"><input id="oat" type="number" inputmode="decimal" step="1" value="-5"><span>°C</span></div></div>
+      <div class="row"><label for="cond" data-k="cond"></label><select id="cond">
+        <option value="freezing_fog"></option><option value="snow_freezing_fog"></option><option value="snow_very_light"></option>
+        <option value="snow_light" selected></option><option value="snow_moderate"></option><option value="snow_heavy"></option>
+        <option value="freezing_drizzle"></option><option value="light_freezing_rain"></option><option value="freezing_rain_moderate_heavy"></option>
+        <option value="snow_rain_moderate"></option><option value="rain_cold_soaked"></option>
+      </select></div>
+      <div class="row"><label for="need"><span data-k="need"></span><br><small style="font-size:13px" data-k="need_sub"></small></label><div class="in"><input id="need" type="number" inputmode="numeric" min="0" step="5" value="30" placeholder="–"><span>Min</span></div></div>
+      <p class="est" data-k="cond_hint"></p>
     </div>
 
-    <div id="out" aria-live="polite"></div>
-    <p class="lede" style="font-size:15px">Mit dem <a href="/">HOT-Rechner</a> sehen Sie für jede Konzentration sofort die Holdover Time und die LOUT – so lässt sich prüfen, ob die günstigere Mischung im konkreten Fall überhaupt zulässig ist.</p>
+    <details class="mixd" id="prices" open>
+      <summary data-k="prices"></summary>
+      <div class="panel">
+        <div class="row"><label for="pf" data-k="pf"></label><div class="in"><input id="pf" type="number" inputmode="decimal" min="0" step="0.1" value="8.31"><span>€/L</span></div></div>
+        <div class="row"><label for="pw"><span data-k="pw"></span><br><small style="font-size:13px" data-k="pw_sub"></small></label><div class="in"><input id="pw" type="number" inputmode="decimal" min="0" step="0.01" value="0.68"><span>€/L</span></div></div>
+        <div class="row"><label for="vol" data-k="vol"></label><div class="in"><input id="vol" type="number" inputmode="decimal" min="1" step="10" value="450"><span>L</span></div></div>
+        <p class="est" data-k="est"></p>
+      </div>
+    </details>
+
+    <div id="out" class="grid3" aria-live="polite"><p class="est" data-k="loading"></p></div>
+    <p id="src" class="src"></p>
+    <div id="fns"></div>
+
+    <p class="lede" style="font-size:15px" data-kh="app_note"></p>
   </main>
 
   <footer>
-    <p><strong>GMA Aviation Services</strong> · hot.emb500.de/kosten</p>
-    <p><a href="/">Start</a> · <a href="/flugbetriebe/">Für Flugbetriebe</a> · <a href="/datenschutz/">Datenschutzerklärung</a> · <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a> · Rechnet nur in Ihrem Browser, es werden keine Eingaben übertragen.</p>
+    <p><strong>GMA Aviation Services</strong> · <span data-k="footer1"></span></p>
+    <p><a href="/">Start</a> · <a href="/datenschutz/" data-k="privacy"></a> · <a href="/nutzungsbedingungen/" data-k="terms"></a> · <span data-k="footer2"></span></p>
   </footer>
 </div>
+<script src="/uebung/texts.js"></script>
+<script src="texts.js"></script>
+<script src="/js/hot-engine.js"></script>
 <script>
+'use strict';
+const T = self.UEBUNG_TEXTS, K = self.KOSTEN_TEXTS;   // T = Wortlaut der App, K = Texte dieser Seite
+const LOCALE = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
 const $ = id => document.getElementById(id);
-const num = id => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) && v >= 0 ? v : 0; };
-const eur = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-const lit = n => n.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' L';
-function calc() {
-  const pf = num('pf'), pw = num('pw'), vol = num('vol') || 450;
-  const mixes = [100, 75, 50].map(p => {
-    const f = vol * p / 100, w = vol - f;
-    return { p, f, w, cost: f * pf + w * pw };
-  });
-  const base = mixes[0].cost;
-  $('out').innerHTML = mixes.map(m => {
-    const d = base - m.cost;
-    const diff = m.p === 100 ? 'Bezug' : (d > 0.005 ? eur(d) + ' weniger als 100/0' : d < -0.005 ? eur(-d) + ' mehr als 100/0' : 'gleich wie 100/0');
-    return `<div class="mix"><div><div class="ratio">${m.p}/${100 - m.p}</div><b>${m.p} % Fluid · ${100 - m.p} % Wasser</b></div>
-      <div class="cost">${eur(m.cost)}</div>
-      <div class="sub">${lit(m.f)} Konzentrat + ${lit(m.w)} Wasser</div><div class="diff">${diff}</div></div>`;
-  }).join('');
+let lang = 'de';
+{
+  const ql = new URLSearchParams(location.search).get('lang');
+  let sl = null; try { sl = localStorage.getItem('uebung.lang'); } catch (e) {}
+  const nl = (navigator.language || 'de').slice(0, 2).toLowerCase();
+  lang = [ql, sl, nl].find(l => l && K[l]) || 'en';
 }
-['pf', 'pw', 'vol'].forEach(id => $(id).addEventListener('input', calc));
-calc();
+const fill = (s, a) => a.reduce((x, v, i) => x.split('{' + (i + 1) + '}').join(String(v)), s);
+const k = (key, ...a) => fill((K[lang] && K[lang][key]) ?? K.en[key] ?? key, a);
+const t = (key, ...a) => fill((T[lang] && T[lang][key]) ?? T.en[key] ?? key, a);
+const num = (id, def) => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : def; };
+const eur = n => n.toLocaleString(LOCALE[lang], { style: 'currency', currency: 'EUR' });
+const lit = n => n.toLocaleString(LOCALE[lang], { maximumFractionDigits: 1 }) + ' L';
+const deg = v => (v < 0 ? '−' : '') + Math.abs(v).toLocaleString(LOCALE[lang], { maximumFractionDigits: 1 }) + ' °C';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CONCS = ['100/0', '75/25', '50/50'];
+const ST_KEY = { NO_HOT_CONDITION: 'st_no_hot_condition', NO_HOT_AT_OR_BELOW_ZERO: 'st_no_hot_zero', OAT_OUT_OF_RANGE: 'st_oat_range',
+  CONCENTRATION_NOT_ALLOWED: 'st_conc', NOT_AVAILABLE: 'st_na', NO_HOT_BELOW_MINUS_10: 'st_below_m10', OAT_BELOW_LOUT: 'st_below_lout' };
+const condKey = c => 'cond_' + (c === 'freezing_rain_moderate_heavy' ? 'freezing_rain_mod_heavy' : c);
+let DATA = null, FLUIDS = {};
+
+function fluidName(f) {
+  if (f.id === 't2_generic') return t('fluid_t2_generic');
+  if (f.id === 't4_generic') return t('fluid_t4_generic');
+  if (f.type === 3) return t('fluid_aeroclear', t('ramp_' + (f.ramp_speed || 'high')));
+  return f.name;
+}
+
+function applyTexts() {
+  document.documentElement.lang = lang;
+  document.title = k('title');
+  document.querySelectorAll('[data-k]').forEach(el => { el.textContent = k(el.dataset.k); });
+  document.querySelectorAll('[data-kh]').forEach(el => { el.innerHTML = k(el.dataset.kh); });   // eigene, feste Texte mit Link
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang ? 'true' : 'false'));
+  [...$('cat').options].forEach(o => { o.textContent = t('cat_' + o.value) + ' · ' + t('cat_' + o.value + '_vr'); });
+  [...$('cond').options].forEach(o => { o.textContent = t(condKey(o.value)); });
+  if (DATA) { const cur = $('fluid').value; fillFluids(cur); calc(); }
+}
+
+function fillFluids(keep) {
+  const ty = +$('ftype').value;
+  const list = DATA.fluids.filter(f => f.type === ty);
+  $('fluid').innerHTML = list.map(f => `<option value="${f.id}">${esc(fluidName(f))} (${esc(k('tab', f.table))})</option>`).join('');
+  if (keep && list.some(f => f.id === keep)) $('fluid').value = keep;
+  $('catrow').hidden = ty === 3;   // Type III: eigene Tabelle je Kategorie
+}
+
+function calc() {
+  if (!DATA) return;
+  const f = FLUIDS[$('fluid').value];
+  const oat = num('oat', NaN), cond = $('cond').value;
+  const needRaw = String($('need').value).trim(), need = needRaw === '' ? null : Math.max(0, num('need', 0));
+  const cat = f.type === 3 ? (f.ramp_speed || 'high') : $('cat').value;
+  const pf = Math.max(0, num('pf', 0)), pw = Math.max(0, num('pw', 0)), vol = Math.max(1, num('vol', 450));
+  if (!isFinite(oat)) { $('out').innerHTML = `<p class="est">${esc(k('enter_oat'))}</p>`; return; }
+
+  const res = CONCS.map(conc => {
+    const p = parseInt(conc, 10), fl = vol * p / 100, w = vol - fl;
+    return { conc, p, fl, w, cost: fl * pf + w * pw, r: HotEngine.hot(f, conc, oat, cond, { category: cat }) };
+  });
+
+  const notes = new Map();
+  $('out').innerHTML = res.map(m => {
+    const r = m.r;
+    let hot, badge = '', meta = '';
+    if (r.status === 'OK') {
+      hot = `<div class="hot">${HotEngine.fmt(r.min)} – ${HotEngine.fmt(r.max)}<small>${esc(k('table_value'))}</small></div>`;
+      if (r.note != null) { notes.set(r.note, r.noteText); hot += `<div class="meta">${esc(k('footnote', r.note))}</div>`; }
+      if (r.genericSnowColumn) meta += `<div class="meta">${esc(k('one_snow'))}</div>`;
+      if (need != null) {
+        if (r.min >= need) badge = `<span class="badge ok">${esc(k('need_le', need))}</span>`;
+        else if (r.max >= need) badge = `<span class="badge part">${esc(k('need_mid', need))}</span>`;
+        else badge = `<span class="badge no">${esc(k('need_gt', need))}</span>`;
+      }
+    } else {
+      hot = `<div class="nohot">${esc(k('no_hot'))}<small>${esc(t(ST_KEY[r.status] || 'st_na'))}</small></div>`;
+    }
+    if (r.lout != null) meta += `<div class="meta">${esc(t('lout_value', deg(r.lout), t('cat_' + cat)))}</div>`;
+    else if (r.loutNotTested) meta += `<div class="meta">${esc(t('lout_not_tested', t('cat_' + cat)))}</div>`;
+    else if (f.generic && f.type !== 3) meta += `<div class="meta">${esc(k('lout_generic'))}</div>`;
+    // ohne HOT keine Kosten; Kosten nur als Information, ohne Vergleich oder Wertung
+    const price = r.status === 'OK'
+      ? `<div class="cost">${eur(m.cost)}</div><div class="meta">${esc(k('liters', lit(m.fl), lit(m.w)))}</div>`
+      : '';
+    return `<div class="card"><div class="ratio">${m.conc} · ${esc(k('fluid_pct', m.p))}</div>${hot}${badge}${meta}${price}</div>`;
+  }).join('');
+
+  const row = (res.find(m => m.r.row) || {}).r;
+  const s = DATA.source;
+  $('src').textContent = k('source', s.document, s.issue, s.issue_date, f.table, f.page) +
+    (row && row.row ? k('source_row', row.row.oat_label.replace(/\s+/g, ' ')) : '') + '.';
+  $('fns').innerHTML = [...notes].map(([n, tx]) => `<p class="fn">${esc(k('footnote_text', n, tx))}</p>`).join('');
+
+  const q = new URLSearchParams({ fluid: f.id, oat: String(oat), cond, cat: $('cat').value });
+  if (need != null) q.set('t', String(need));
+  q.set('vol', String(vol)); q.set('pf', String(pf)); q.set('pw', String(pw)); q.set('lang', lang);
+  try { history.replaceState(null, '', '?' + q); } catch (e) {}
+  const back = new URLSearchParams({ fluid: f.id, oat: String(oat), cond, cat, vol: String(vol), pf: String(pf), pw: String(pw), lang });
+  if (need != null) back.set('t', String(need));
+  $('touebung').href = '/uebung/?' + back;
+}
+
+async function load() {
+  try {
+    const man = await (await fetch('/data/faa.json', { cache: 'no-cache' })).json();
+    const url = new URL(man.package.url).pathname;
+    const buf = await (await fetch(url)).arrayBuffer();
+    const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
+    if (hash !== man.package.sha256) throw new Error('SHA-256');
+    DATA = JSON.parse(new TextDecoder().decode(buf));
+    DATA.fluids = DATA.fluids.filter(f => f.type >= 2);
+    for (const f of DATA.fluids) FLUIDS[f.id] = f;
+  } catch (e) {
+    $('out').innerHTML = `<p class="est">${esc(k('load_fail', e.message))}</p>`;
+    return;
+  }
+  const q = new URLSearchParams(location.search);
+  const qf = FLUIDS[q.get('fluid')];
+  $('ftype').value = String(qf ? qf.type : 4);
+  fillFluids(qf ? qf.id : 't4_33');
+  if (q.has('oat')) $('oat').value = q.get('oat');
+  if (q.has('cond') && [...$('cond').options].some(o => o.value === q.get('cond'))) $('cond').value = q.get('cond');
+  if (['high', 'middle', 'low'].includes(q.get('cat'))) $('cat').value = q.get('cat');
+  if (q.has('t')) $('need').value = q.get('t');
+  for (const id of ['vol', 'pf', 'pw']) if (q.has(id) && isFinite(parseFloat(q.get(id)))) $(id).value = q.get(id);
+  calc();
+}
+
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.l;
+  try { localStorage.setItem('uebung.lang', lang); } catch (e) {}   // gleiche Einstellung wie die Übung
+  applyTexts();
+}));
+$('ftype').addEventListener('change', () => { fillFluids(); calc(); });
+['fluid', 'cat', 'cond'].forEach(id => $(id).addEventListener('change', calc));
+['oat', 'need', 'pf', 'pw', 'vol'].forEach(id => $(id).addEventListener('input', calc));
+applyTexts();
+load();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47ca10a6637b43abb8ad7bc5973527b3"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
