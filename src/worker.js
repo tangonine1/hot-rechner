@@ -11,6 +11,7 @@
 
 import { handleAsk } from "./ask.js";
 import { handleReport, monthlyCheck } from "./report.js";
+import { practiceGate, markPrivate, handleLogin, isProtected, isLoginPath } from "./practice-auth.js";
 
 const STALE = 60 * 24 * 3600 * 1000;
 const json = (body, status = 200) =>
@@ -33,6 +34,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/ask") return handleAsk(request, env);
     if (url.pathname === "/api/report") return handleReport(request, env);
+    // practice pages (/uebung/, /kosten/): password, see practice-auth.js
+    if (isLoginPath(url.pathname)) return handleLogin(request, env);
+    if (isProtected(url.pathname)) return (await practiceGate(request, env)) || markPrivate(await env.ASSETS.fetch(request));
     if (!url.pathname.startsWith("/api/fleet/")) return env.ASSETS.fetch(request);
     if (request.method !== "POST") return json({ error: "method" }, 405);
 
