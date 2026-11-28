@@ -242,8 +242,11 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-si
     atCond: "lt_pl", rot: "ge115", cat: "high", adjusted: false, dshot: false, type: 4, fluid: "t4_generic",
     conc: "100/0", composite: false, t1prod: "", fpText: ""
   };
+  try { var ql = new URLSearchParams(location.search).get("lang"); if (ql && T[ql]) { S.lang = ql; try { localStorage.setItem("uebung.lang", ql); } catch (e2) {} } else throw 0; }
+  catch (e) {
   try { var sl = localStorage.getItem("uebung.lang"); if (sl && T[sl]) S.lang = sl; else throw 0; }
   catch (e) { var n = (navigator.language || "de").slice(0, 2).toLowerCase(); S.lang = T[n] ? n : "en"; }
+  }
 
   function $(id) { return document.getElementById(id); }
   function t(k) {
@@ -519,6 +522,7 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-si
       var q = "fluid=" + encodeURIComponent(S.fluid) + "&oat=" + encodeURIComponent(num(oat)) +
         "&cond=" + encodeURIComponent(S.cond) + "&cat=" + encodeURIComponent(S.cat);
       if (S.costQ) q += "&" + S.costQ;
+      q += "&lang=" + S.lang;
       h += '<div class="apps"><a class="sec" id="tocosts" href="/kosten/?' + q + '">' + esc(t("to_costs")) + "</a></div>";
     }
     el.innerHTML = h; el.hidden = false;

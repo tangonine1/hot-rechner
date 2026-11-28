@@ -71,6 +71,10 @@ p{margin:0 0 14px}
 .fn{font-size:13px;color:var(--soft);margin:4px 0 0}
 details.mixd{margin:14px 0}
 details.mixd summary{cursor:pointer;color:var(--soft);font-size:15px}
+.lang{display:flex;gap:2px}.lang button{font:600 12.5px/1 var(--f-mono);letter-spacing:.06em;color:var(--soft);padding:7px 9px;border-radius:6px;border:0;background:none;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--panel);color:var(--flood);box-shadow:0 0 0 1px var(--line)}
+@media (max-width:560px){.bar{flex-wrap:wrap;gap:6px;padding-block:14px}.bar nav{margin-left:0;width:100%;justify-content:space-between;gap:8px;font-size:14px}}
+.nohot small{display:block;font:500 13px/1.35 var(--f-body);color:var(--soft);margin-top:4px}
 @media (max-width:700px){.grid3{grid-template-columns:1fr}.row select{max-width:66%}}
 footer{margin-top:50px;border-top:1px solid var(--line);padding-block:24px 40px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px}
@@ -81,94 +85,110 @@ footer p{margin:0 0 6px}
 <div class="wrap">
   <header class="bar">
     <a class="logo" href="/"><i aria-hidden="true"></i>HOT-Rechner</a>
-    <nav aria-label="Navigation">
-      <a id="touebung" href="/uebung/">← Zur Übung</a>
+    <nav aria-label="Navigation" style="align-items:center">
+      <span class="lang" role="group" aria-label="Sprache / Language"><button type="button" data-l="de">DE</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button></span>
+      <a id="touebung" href="/uebung/" data-k="back"></a>
     </nav>
   </header>
 
   <main>
-    <div class="kicker">Übung · Kostenvergleich · Type II / III / IV</div>
-    <h1>Holdover Time und Kosten je Mischung</h1>
-    <p class="lede">Holdover Time und Kosten für 100/0, 75/25 und 50/50 nebeneinander, für dieselben Bedingungen. Die Zeiten stammen unverändert aus den FAA HOT Guidelines; was die Tabelle nicht angibt, wird nicht geschätzt.</p>
+    <div class="kicker" data-k="kicker"></div>
+    <h1 data-k="h1"></h1>
+    <p class="lede" data-k="lede"></p>
 
-    <div class="warn"><strong>Die Wahl der Konzentration liegt bei Crew und Enteiser – nach OAT, LOUT, Wetter und benötigter Holdover Time, nicht nach dem Preis.</strong>
-      Die Kosten stehen hier nur zur Information; diese Seite empfiehlt keine Mischung. Referenz sind die offiziellen FAA HOT Guidelines
-      und das De-Icing-Programm des Betreibers. Type I wird nach Gefrierpunkt-Puffer gemischt und ist hier nicht enthalten.</div>
+    <div class="warn"><strong data-k="warn_b"></strong> <span data-k="warn"></span></div>
 
     <div class="panel">
-      <h2>Bedingungen</h2>
-      <div class="row"><label for="ftype">Fluid-Typ</label><select id="ftype"><option value="2">Type II</option><option value="3">Type III</option><option value="4" selected>Type IV</option></select></div>
-      <div class="row"><label for="fluid">Fluid (FAA-Tabelle)</label><select id="fluid"></select></div>
-      <div class="row" id="catrow"><label for="cat">Flugzeugkategorie<br><small style="font-size:13px">für die LOUT</small></label><select id="cat"><option value="high" selected>High speed</option><option value="middle">Middle speed</option><option value="low">Low speed</option></select></div>
-      <div class="row"><label for="oat">Außentemperatur (OAT)</label><div class="in"><input id="oat" type="number" inputmode="decimal" step="1" value="-5"><span>°C</span></div></div>
-      <div class="row"><label for="cond">Niederschlag</label><select id="cond">
-        <option value="freezing_fog">Gefrierender Nebel / Eiskristalle</option>
-        <option value="snow_freezing_fog">Schnee mit gefrierendem Nebel</option>
-        <option value="snow_very_light">Schnee – sehr leicht</option>
-        <option value="snow_light" selected>Schnee – leicht</option>
-        <option value="snow_moderate">Schnee – mäßig</option>
-        <option value="snow_heavy">Schnee – stark</option>
-        <option value="freezing_drizzle">Gefrierender Nieselregen</option>
-        <option value="light_freezing_rain">Leichter gefrierender Regen</option>
-        <option value="freezing_rain_moderate_heavy">Mäßiger / starker gefrierender Regen</option>
-        <option value="snow_rain_moderate">Schnee mit Regen/Niesel, mäßig (über 0 °C)</option>
-        <option value="rain_cold_soaked">Regen auf kaltdurchtränktem Flügel (über 0 °C)</option>
+      <h2 data-k="conditions"></h2>
+      <div class="row"><label for="ftype" data-k="ftype"></label><select id="ftype"><option value="2">Type II</option><option value="3">Type III</option><option value="4" selected>Type IV</option></select></div>
+      <div class="row"><label for="fluid" data-k="fluid"></label><select id="fluid"></select></div>
+      <div class="row" id="catrow"><label for="cat"><span data-k="cat"></span><br><small style="font-size:13px" data-k="cat_sub"></small></label><select id="cat"><option value="high" selected></option><option value="middle"></option><option value="low"></option></select></div>
+      <div class="row"><label for="oat" data-k="oat"></label><div class="in"><input id="oat" type="number" inputmode="decimal" step="1" value="-5"><span>°C</span></div></div>
+      <div class="row"><label for="cond" data-k="cond"></label><select id="cond">
+        <option value="freezing_fog"></option><option value="snow_freezing_fog"></option><option value="snow_very_light"></option>
+        <option value="snow_light" selected></option><option value="snow_moderate"></option><option value="snow_heavy"></option>
+        <option value="freezing_drizzle"></option><option value="light_freezing_rain"></option><option value="freezing_rain_moderate_heavy"></option>
+        <option value="snow_rain_moderate"></option><option value="rain_cold_soaked"></option>
       </select></div>
-      <div class="row"><label for="need">Benötigte Zeit bis zum Start<br><small style="font-size:13px">z. B. erwartete Rollzeit, freiwillig</small></label><div class="in"><input id="need" type="number" inputmode="numeric" min="0" step="5" value="30" placeholder="–"><span>Min</span></div></div>
-      <p class="est">Schneeintensität nach Sichtweite: FAA Table 57. Flugzeugkategorie laut Flugzeughersteller bzw. De-Icing-Programm.</p>
+      <div class="row"><label for="need"><span data-k="need"></span><br><small style="font-size:13px" data-k="need_sub"></small></label><div class="in"><input id="need" type="number" inputmode="numeric" min="0" step="5" value="30" placeholder="–"><span>Min</span></div></div>
+      <p class="est" data-k="cond_hint"></p>
     </div>
 
     <details class="mixd" id="prices" open>
-      <summary>Menge und Preise</summary>
+      <summary data-k="prices"></summary>
       <div class="panel">
-        <div class="row"><label for="pf">Preis Enteisungsmittel (Konzentrat)</label><div class="in"><input id="pf" type="number" inputmode="decimal" min="0" step="0.1" value="8.31"><span>€/L</span></div></div>
-        <div class="row"><label for="pw">Preis Wasser<br><small style="font-size:13px">inkl. Entsorgung</small></label><div class="in"><input id="pw" type="number" inputmode="decimal" min="0" step="0.01" value="0.68"><span>€/L</span></div></div>
-        <div class="row"><label for="vol">Gesamtmenge Flüssigkeit (fertige Mischung)</label><div class="in"><input id="vol" type="number" inputmode="decimal" min="1" step="10" value="450"><span>L</span></div></div>
-        <p class="est">Vorbelegt: Schätzung für ein Geschäftsreiseflugzeug. Tragen Sie Ihre eigenen Preise und Mengen ein.</p>
+        <div class="row"><label for="pf" data-k="pf"></label><div class="in"><input id="pf" type="number" inputmode="decimal" min="0" step="0.1" value="8.31"><span>€/L</span></div></div>
+        <div class="row"><label for="pw"><span data-k="pw"></span><br><small style="font-size:13px" data-k="pw_sub"></small></label><div class="in"><input id="pw" type="number" inputmode="decimal" min="0" step="0.01" value="0.68"><span>€/L</span></div></div>
+        <div class="row"><label for="vol" data-k="vol"></label><div class="in"><input id="vol" type="number" inputmode="decimal" min="1" step="10" value="450"><span>L</span></div></div>
+        <p class="est" data-k="est"></p>
       </div>
     </details>
 
-    <div id="out" class="grid3" aria-live="polite"><p class="est">Tabellen werden geladen …</p></div>
+    <div id="out" class="grid3" aria-live="polite"><p class="est" data-k="loading"></p></div>
     <p id="src" class="src"></p>
     <div id="fns"></div>
 
-
-    <p class="lede" style="font-size:15px">Im Einsatz zeigt die App <a href="/">HOT-Rechner</a> dieselben Werte mit Timer, METAR, Table 57, Allowance Times und LOUT-Warnungen. Diese Seite dient der Übung und ersetzt weder die Original-Tabellen noch die Entscheidung von Crew und Enteiser.</p>
+    <p class="lede" style="font-size:15px" data-kh="app_note"></p>
   </main>
 
   <footer>
-    <p><strong>GMA Aviation Services</strong> · Teil der Übungsseite – nicht für den Flugbetrieb.</p>
-    <p><a href="/">Start</a> · <a href="/flugbetriebe/">Für Flugbetriebe</a> · <a href="/datenschutz/">Datenschutzerklärung</a> · <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a> · Rechnet nur in Ihrem Browser, es werden keine Eingaben übertragen.</p>
+    <p><strong>GMA Aviation Services</strong> · <span data-k="footer1"></span></p>
+    <p><a href="/">Start</a> · <a href="/datenschutz/" data-k="privacy"></a> · <a href="/nutzungsbedingungen/" data-k="terms"></a> · <span data-k="footer2"></span></p>
   </footer>
 </div>
+<script src="/uebung/texts.js"></script>
+<script src="texts.js"></script>
 <script src="/js/hot-engine.js"></script>
 <script>
 'use strict';
+const T = self.UEBUNG_TEXTS, K = self.KOSTEN_TEXTS;   // T = Wortlaut der App, K = Texte dieser Seite
+const LOCALE = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', es: 'es-ES' };
 const $ = id => document.getElementById(id);
+let lang = 'de';
+{
+  const ql = new URLSearchParams(location.search).get('lang');
+  let sl = null; try { sl = localStorage.getItem('uebung.lang'); } catch (e) {}
+  const nl = (navigator.language || 'de').slice(0, 2).toLowerCase();
+  lang = [ql, sl, nl].find(l => l && K[l]) || 'en';
+}
+const fill = (s, a) => a.reduce((x, v, i) => x.split('{' + (i + 1) + '}').join(String(v)), s);
+const k = (key, ...a) => fill((K[lang] && K[lang][key]) ?? K.en[key] ?? key, a);
+const t = (key, ...a) => fill((T[lang] && T[lang][key]) ?? T.en[key] ?? key, a);
 const num = (id, def) => { const v = parseFloat(String($(id).value).replace(',', '.')); return isFinite(v) ? v : def; };
-const eur = n => n.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
-const lit = n => n.toLocaleString('de-DE', { maximumFractionDigits: 1 }) + ' L';
-const deg = v => (v < 0 ? '−' + String(-v) : String(v)).replace('.', ',') + ' °C';
+const eur = n => n.toLocaleString(LOCALE[lang], { style: 'currency', currency: 'EUR' });
+const lit = n => n.toLocaleString(LOCALE[lang], { maximumFractionDigits: 1 }) + ' L';
+const deg = v => (v < 0 ? '−' : '') + Math.abs(v).toLocaleString(LOCALE[lang], { maximumFractionDigits: 1 }) + ' °C';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const CONCS = ['100/0', '75/25', '50/50'];
-const NO_HOT_TEXT = {
-  CONCENTRATION_NOT_ALLOWED: 'Keine HOT in der FAA-Tabelle – diese Mischung ist bei dieser OAT nicht aufgeführt',
-  NOT_AVAILABLE: 'Keine HOT in der FAA-Tabelle (Tabelle: N/A)',
-  NO_HOT_CONDITION: 'Für diesen Niederschlag gibt es keine HOT',
-  NO_HOT_AT_OR_BELOW_ZERO: 'Keine HOT bei 0 °C und darunter',
-  OAT_OUT_OF_RANGE: 'OAT außerhalb der Tabelle – keine HOT',
-  NO_HOT_BELOW_MINUS_10: 'Keine HOT unter −10 °C (Fußnote der Tabelle)',
-  OAT_BELOW_LOUT: 'OAT unter der LOUT – Mischung nicht zulässig'
-};
+const ST_KEY = { NO_HOT_CONDITION: 'st_no_hot_condition', NO_HOT_AT_OR_BELOW_ZERO: 'st_no_hot_zero', OAT_OUT_OF_RANGE: 'st_oat_range',
+  CONCENTRATION_NOT_ALLOWED: 'st_conc', NOT_AVAILABLE: 'st_na', NO_HOT_BELOW_MINUS_10: 'st_below_m10', OAT_BELOW_LOUT: 'st_below_lout' };
+const condKey = c => 'cond_' + (c === 'freezing_rain_moderate_heavy' ? 'freezing_rain_mod_heavy' : c);
 let DATA = null, FLUIDS = {};
 
+function fluidName(f) {
+  if (f.id === 't2_generic') return t('fluid_t2_generic');
+  if (f.id === 't4_generic') return t('fluid_t4_generic');
+  if (f.type === 3) return t('fluid_aeroclear', t('ramp_' + (f.ramp_speed || 'high')));
+  return f.name;
+}
+
+function applyTexts() {
+  document.documentElement.lang = lang;
+  document.title = k('title');
+  document.querySelectorAll('[data-k]').forEach(el => { el.textContent = k(el.dataset.k); });
+  document.querySelectorAll('[data-kh]').forEach(el => { el.innerHTML = k(el.dataset.kh); });   // eigene, feste Texte mit Link
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang ? 'true' : 'false'));
+  [...$('cat').options].forEach(o => { o.textContent = t('cat_' + o.value) + ' · ' + t('cat_' + o.value + '_vr'); });
+  [...$('cond').options].forEach(o => { o.textContent = t(condKey(o.value)); });
+  if (DATA) { const cur = $('fluid').value; fillFluids(cur); calc(); }
+}
+
 function fillFluids(keep) {
-  const t = +$('ftype').value;
-  const list = DATA.fluids.filter(f => f.type === t);
-  $('fluid').innerHTML = list.map(f =>
-    `<option value="${f.id}">${f.generic ? 'Generisch' : esc(f.name)} (Tab. ${f.table})</option>`).join('');
+  const ty = +$('ftype').value;
+  const list = DATA.fluids.filter(f => f.type === ty);
+  $('fluid').innerHTML = list.map(f => `<option value="${f.id}">${esc(fluidName(f))} (${esc(k('tab', f.table))})</option>`).join('');
   if (keep && list.some(f => f.id === keep)) $('fluid').value = keep;
-  $('catrow').hidden = t === 3;   // Type III: eigene Tabelle je Kategorie
+  $('catrow').hidden = ty === 3;   // Type III: eigene Tabelle je Kategorie
 }
 
 function calc() {
@@ -178,7 +198,7 @@ function calc() {
   const needRaw = String($('need').value).trim(), need = needRaw === '' ? null : Math.max(0, num('need', 0));
   const cat = f.type === 3 ? (f.ramp_speed || 'high') : $('cat').value;
   const pf = Math.max(0, num('pf', 0)), pw = Math.max(0, num('pw', 0)), vol = Math.max(1, num('vol', 450));
-  if (!isFinite(oat)) { $('out').innerHTML = '<p class="est">Bitte eine Außentemperatur eingeben.</p>'; return; }
+  if (!isFinite(oat)) { $('out').innerHTML = `<p class="est">${esc(k('enter_oat'))}</p>`; return; }
 
   const res = CONCS.map(conc => {
     const p = parseInt(conc, 10), fl = vol * p / 100, w = vol - fl;
@@ -190,38 +210,38 @@ function calc() {
     const r = m.r;
     let hot, badge = '', meta = '';
     if (r.status === 'OK') {
-      hot = `<div class="hot">${HotEngine.fmt(r.min)} – ${HotEngine.fmt(r.max)}<small>h:min · FAA-Tabellenwert</small></div>`;
-      if (r.note != null) { notes.set(r.note, r.noteText); hot += `<div class="meta">Fußnote ${r.note}</div>`; }
-      if (r.genericSnowColumn) meta += '<div class="meta">Tabelle hat nur eine Schnee-Spalte</div>';
+      hot = `<div class="hot">${HotEngine.fmt(r.min)} – ${HotEngine.fmt(r.max)}<small>${esc(k('table_value'))}</small></div>`;
+      if (r.note != null) { notes.set(r.note, r.noteText); hot += `<div class="meta">${esc(k('footnote', r.note))}</div>`; }
+      if (r.genericSnowColumn) meta += `<div class="meta">${esc(k('one_snow'))}</div>`;
       if (need != null) {
-        if (r.min >= need) badge = `<span class="badge ok">${need} Min ≤ unterer Tabellenwert</span>`;
-        else if (r.max >= need) badge = `<span class="badge part">${need} Min zwischen unterem und oberem Wert</span>`;
-        else badge = `<span class="badge no">${need} Min > oberer Tabellenwert</span>`;
+        if (r.min >= need) badge = `<span class="badge ok">${esc(k('need_le', need))}</span>`;
+        else if (r.max >= need) badge = `<span class="badge part">${esc(k('need_mid', need))}</span>`;
+        else badge = `<span class="badge no">${esc(k('need_gt', need))}</span>`;
       }
     } else {
-      hot = `<div class="nohot">${NO_HOT_TEXT[r.status] || 'Keine HOT in der FAA-Tabelle'}</div>`;
+      hot = `<div class="nohot">${esc(k('no_hot'))}<small>${esc(t(ST_KEY[r.status] || 'st_na'))}</small></div>`;
     }
-    if (r.lout != null) meta += `<div class="meta">LOUT ${deg(r.lout)}</div>`;
-    else if (r.loutNotTested) meta += '<div class="meta">LOUT für diese Kategorie nicht getestet</div>';
-    else if (f.generic && f.type !== 3) meta += '<div class="meta">LOUT: Herstellerangabe des Fluids beachten</div>';
+    if (r.lout != null) meta += `<div class="meta">${esc(t('lout_value', deg(r.lout), t('cat_' + cat)))}</div>`;
+    else if (r.loutNotTested) meta += `<div class="meta">${esc(t('lout_not_tested', t('cat_' + cat)))}</div>`;
+    else if (f.generic && f.type !== 3) meta += `<div class="meta">${esc(k('lout_generic'))}</div>`;
     // ohne HOT keine Kosten; Kosten nur als Information, ohne Vergleich oder Wertung
     const price = r.status === 'OK'
-      ? `<div class="cost">${eur(m.cost)}</div><div class="meta">${lit(m.fl)} Konzentrat + ${lit(m.w)} Wasser</div>`
+      ? `<div class="cost">${eur(m.cost)}</div><div class="meta">${esc(k('liters', lit(m.fl), lit(m.w)))}</div>`
       : '';
-    return `<div class="card"><div class="ratio">${m.conc} · ${m.p} % Fluid</div>${hot}${badge}${meta}${price}</div>`;
+    return `<div class="card"><div class="ratio">${m.conc} · ${esc(k('fluid_pct', m.p))}</div>${hot}${badge}${meta}${price}</div>`;
   }).join('');
 
   const row = (res.find(m => m.r.row) || {}).r;
   const s = DATA.source;
-  $('src').innerHTML = `Quelle: ${esc(s.document)}, ${esc(s.issue)} (${esc(s.issue_date)}), Tabelle ${f.table}, Seite ${f.page}` +
-    (row && row.row ? ` · Zeile „${esc(row.row.oat_label.replace(/\s+/g, ' '))}“` : '') + '.';
-  $('fns').innerHTML = [...notes].map(([n, t]) => `<p class="fn">Fußnote ${n}: ${esc(t)}</p>`).join('');
+  $('src').textContent = k('source', s.document, s.issue, s.issue_date, f.table, f.page) +
+    (row && row.row ? k('source_row', row.row.oat_label.replace(/\s+/g, ' ')) : '') + '.';
+  $('fns').innerHTML = [...notes].map(([n, tx]) => `<p class="fn">${esc(k('footnote_text', n, tx))}</p>`).join('');
 
   const q = new URLSearchParams({ fluid: f.id, oat: String(oat), cond, cat: $('cat').value });
   if (need != null) q.set('t', String(need));
-  q.set('vol', String(vol)); q.set('pf', String(pf)); q.set('pw', String(pw));
+  q.set('vol', String(vol)); q.set('pf', String(pf)); q.set('pw', String(pw)); q.set('lang', lang);
   try { history.replaceState(null, '', '?' + q); } catch (e) {}
-  const back = new URLSearchParams({ fluid: f.id, oat: String(oat), cond, cat, vol: String(vol), pf: String(pf), pw: String(pw) });
+  const back = new URLSearchParams({ fluid: f.id, oat: String(oat), cond, cat, vol: String(vol), pf: String(pf), pw: String(pw), lang });
   if (need != null) back.set('t', String(need));
   $('touebung').href = '/uebung/?' + back;
 }
@@ -232,12 +252,12 @@ async function load() {
     const url = new URL(man.package.url).pathname;
     const buf = await (await fetch(url)).arrayBuffer();
     const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
-    if (hash !== man.package.sha256) throw new Error('Prüfsumme der Tabellen stimmt nicht');
+    if (hash !== man.package.sha256) throw new Error('SHA-256');
     DATA = JSON.parse(new TextDecoder().decode(buf));
     DATA.fluids = DATA.fluids.filter(f => f.type >= 2);
     for (const f of DATA.fluids) FLUIDS[f.id] = f;
   } catch (e) {
-    $('out').innerHTML = `<p class="est">Die FAA-Tabellen konnten nicht geladen werden (${esc(e.message)}). Es werden keine Zeiten angezeigt.</p>`;
+    $('out').innerHTML = `<p class="est">${esc(k('load_fail', e.message))}</p>`;
     return;
   }
   const q = new URLSearchParams(location.search);
@@ -248,13 +268,19 @@ async function load() {
   if (q.has('cond') && [...$('cond').options].some(o => o.value === q.get('cond'))) $('cond').value = q.get('cond');
   if (['high', 'middle', 'low'].includes(q.get('cat'))) $('cat').value = q.get('cat');
   if (q.has('t')) $('need').value = q.get('t');
-  for (const k of ['vol', 'pf', 'pw']) if (q.has(k) && isFinite(parseFloat(q.get(k)))) $(k).value = q.get(k);
+  for (const id of ['vol', 'pf', 'pw']) if (q.has(id) && isFinite(parseFloat(q.get(id)))) $(id).value = q.get(id);
   calc();
 }
 
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.l;
+  try { localStorage.setItem('uebung.lang', lang); } catch (e) {}   // gleiche Einstellung wie die Übung
+  applyTexts();
+}));
 $('ftype').addEventListener('change', () => { fillFluids(); calc(); });
 ['fluid', 'cat', 'cond'].forEach(id => $(id).addEventListener('change', calc));
 ['oat', 'need', 'pf', 'pw', 'vol'].forEach(id => $(id).addEventListener('input', calc));
+applyTexts();
 load();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47ca10a6637b43abb8ad7bc5973527b3"}'></script><!-- End Cloudflare Web Analytics -->
