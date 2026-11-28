@@ -518,6 +518,7 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-si
       // same conditions to the cost comparison (HOT and cost of 100/0, 75/25, 50/50 side by side)
       var q = "fluid=" + encodeURIComponent(S.fluid) + "&oat=" + encodeURIComponent(num(oat)) +
         "&cond=" + encodeURIComponent(S.cond) + "&cat=" + encodeURIComponent(S.cat);
+      if (S.costQ) q += "&" + S.costQ;
       h += '<div class="apps"><a class="sec" id="tocosts" href="/kosten/?' + q + '">' + esc(t("to_costs")) + "</a></div>";
     }
     el.innerHTML = h; el.hidden = false;
@@ -660,6 +661,10 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-si
           "light_freezing_rain", "freezing_rain_moderate_heavy", "snow_rain_moderate", "rain_cold_soaked"].indexOf(qp.get("cond")) >= 0) S.cond = qp.get("cond");
         if (["high", "middle", "low"].indexOf(qp.get("cat")) >= 0) S.cat = qp.get("cat");
         if (qfl && qfl.type === 3 && qfl.ramp_speed) S.cat = qfl.ramp_speed;
+        // keep amount, prices and time of the cost comparison for the next visit
+        var cq = new URLSearchParams();
+        ["vol", "pf", "pw", "t"].forEach(function (k) { if (qp.has(k) && isFinite(parseFloat(qp.get(k)))) cq.set(k, qp.get(k)); });
+        S.costQ = cq.toString();
       } catch (e) {}
       document.body.classList.remove("locked");
       var st = $("status"); st.className = "status ok";
