@@ -212,9 +212,12 @@ function calc() {
     else if (r.loutNotTested) meta += '<div class="meta">LOUT für diese Kategorie nicht getestet</div>';
     else if (f.generic && f.type !== 3) meta += '<div class="meta">LOUT: Herstellerangabe des Fluids beachten</div>';
     const d = base - m.cost;
-    const diff = m.p === 100 ? 'Bezug' : (d > 0.005 ? eur(d) + ' weniger als 100/0' : d < -0.005 ? eur(-d) + ' mehr als 100/0' : 'gleich wie 100/0');
-    return `<div class="card${best === m ? ' best' : ''}"><div class="ratio">${m.conc} · ${m.p} % Fluid</div>${hot}${badge}${meta}
-      <div class="cost">${eur(m.cost)}</div><div class="diff">${diff}</div><div class="meta">${lit(m.fl)} Konzentrat + ${lit(m.w)} Wasser</div></div>`;
+    const diff = m.p === 100 ? 'Bezug' : res[0].r.status !== 'OK' ? '' : (d > 0.005 ? eur(d) + ' weniger als 100/0' : d < -0.005 ? eur(-d) + ' mehr als 100/0' : 'gleich wie 100/0');
+    // ohne HOT keine Kosten: eine nicht zulässige Mischung soll nicht als Ersparnis erscheinen
+    const price = r.status === 'OK'
+      ? `<div class="cost">${eur(m.cost)}</div><div class="diff">${diff}</div><div class="meta">${lit(m.fl)} Konzentrat + ${lit(m.w)} Wasser</div>`
+      : '';
+    return `<div class="card${best === m ? ' best' : ''}"><div class="ratio">${m.conc} · ${m.p} % Fluid</div>${hot}${badge}${meta}${price}</div>`;
   }).join('');
 
   const v = $('verdict');
@@ -223,7 +226,7 @@ function calc() {
     v.hidden = false;
     v.innerHTML = best
       ? `<strong>${best.conc}</strong> ist die günstigste Mischung, deren unterer Tabellenwert ${need} Min abdeckt` +
-        (best.p < 100 ? ` – ${eur(base - best.cost)} weniger als 100/0 bei ${lit(vol)}.` : '.')
+        (best.p < 100 && res[0].r.status === 'OK' ? ` – ${eur(base - best.cost)} weniger als 100/0 bei ${lit(vol)}.` : '.')
       : `Keine Mischung deckt ${need} Min am unteren Tabellenwert ab.`;
   }
 
