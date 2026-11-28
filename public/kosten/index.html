@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>HOT-Rechner – 100/0, 75/25, 50/50 im Vergleich</title>
 <meta name="description" content="Holdover Time und Kosten für 100/0, 75/25 und 50/50 nebeneinander – direkt aus den FAA HOT Guidelines Winter 2026-2027. Welche Mischung reicht für die erwartete Rollzeit, und was spart sie?">
 <style>
@@ -75,7 +76,7 @@ details.mixd summary{cursor:pointer;color:var(--soft);font-size:15px}
 @media (max-width:700px){.grid3{grid-template-columns:1fr}.row select{max-width:66%}}
 footer{margin-top:50px;border-top:1px solid var(--line);padding-block:24px 40px;font-size:14px;color:var(--soft)}
 footer p{margin:0 0 6px}
-@media (max-width:560px){.bar nav{display:none}}
+
 </style>
 </head>
 <body>
@@ -83,14 +84,12 @@ footer p{margin:0 0 6px}
   <header class="bar">
     <a class="logo" href="/"><i aria-hidden="true"></i>HOT-Rechner</a>
     <nav aria-label="Navigation">
-      <a href="/">Start</a>
-      <a href="/flugbetriebe/">Für Flugbetriebe</a>
-      <a href="/anleitung/">Anleitung</a>
+      <a id="touebung" href="/uebung/">← Zur Übung</a>
     </nav>
   </header>
 
   <main>
-    <div class="kicker">Für Flugbetriebe · Type II / III / IV</div>
+    <div class="kicker">Übung · Kostenvergleich · Type II / III / IV</div>
     <h1>Welche Mischung reicht – und was kostet sie?</h1>
     <p class="lede">Holdover Time und Kosten für 100/0, 75/25 und 50/50 nebeneinander, für dieselben Bedingungen. Die Zeiten stammen unverändert aus den FAA HOT Guidelines; was die Tabelle nicht angibt, wird nicht geschätzt.</p>
 
@@ -140,7 +139,7 @@ footer p{margin:0 0 6px}
   </main>
 
   <footer>
-    <p><strong>GMA Aviation Services</strong> · hot.emb500.de/kosten</p>
+    <p><strong>GMA Aviation Services</strong> · Teil der Übungsseite – nicht für den Flugbetrieb.</p>
     <p><a href="/">Start</a> · <a href="/flugbetriebe/">Für Flugbetriebe</a> · <a href="/datenschutz/">Datenschutzerklärung</a> · <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a> · Rechnet nur in Ihrem Browser, es werden keine Eingaben übertragen.</p>
   </footer>
 </div>
@@ -239,6 +238,8 @@ function calc() {
   const q = new URLSearchParams({ fluid: f.id, oat: String(oat), cond, cat: $('cat').value });
   if (need != null) q.set('t', String(need));
   try { history.replaceState(null, '', '?' + q); } catch (e) {}
+  const back = new URLSearchParams({ fluid: f.id, oat: String(oat), cond, cat });
+  $('touebung').href = '/uebung/?' + back;
 }
 
 async function load() {

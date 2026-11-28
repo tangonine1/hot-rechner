@@ -514,6 +514,12 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-si
         (ok ? "" : '<span class="s">' + esc(statusText(r.status)) + "</span>") + "</button>");
     });
     h += '</div><p class="hint">' + esc(t("compare_hint")) + "</p>";
+    if (S.mode === "precip" && S.type >= 2) {
+      // same conditions to the cost comparison (HOT and cost of 100/0, 75/25, 50/50 side by side)
+      var q = "fluid=" + encodeURIComponent(S.fluid) + "&oat=" + encodeURIComponent(num(oat)) +
+        "&cond=" + encodeURIComponent(S.cond) + "&cat=" + encodeURIComponent(S.cat);
+      h += '<div class="apps"><a class="sec" id="tocosts" href="/kosten/?' + q + '">' + esc(t("to_costs")) + "</a></div>";
+    }
     el.innerHTML = h; el.hidden = false;
   }
 
@@ -644,6 +650,17 @@ footer{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;font-si
       var fails = eng.selfTest(data.selftest, 5);
       if (fails.length) throw new Error("self-test failed: " + JSON.stringify(fails[0]));
       E = eng; DATA = data;
+      // back from the cost comparison (/kosten/): take over its conditions
+      try {
+        var qp = new URLSearchParams(location.search);
+        var qid = qp.get("fluid"), qfl = DATA.fluids.filter(function (f) { return f.id === qid && f.type >= 2; })[0];
+        if (qfl) { S.mode = "precip"; S.type = qfl.type; S.fluid = qfl.id; S.unit = "C"; }
+        if (qp.has("oat") && parseNum(qp.get("oat")) != null) { S.oatText = qp.get("oat"); $("oat").value = S.oatText; }
+        if (["freezing_fog", "snow_freezing_fog", "snow_very_light", "snow_light", "snow_moderate", "snow_heavy", "freezing_drizzle",
+          "light_freezing_rain", "freezing_rain_moderate_heavy", "snow_rain_moderate", "rain_cold_soaked"].indexOf(qp.get("cond")) >= 0) S.cond = qp.get("cond");
+        if (["high", "middle", "low"].indexOf(qp.get("cat")) >= 0) S.cat = qp.get("cat");
+        if (qfl && qfl.type === 3 && qfl.ramp_speed) S.cat = qfl.ramp_speed;
+      } catch (e) {}
       document.body.classList.remove("locked");
       var st = $("status"); st.className = "status ok";
       applyTexts(); render();
