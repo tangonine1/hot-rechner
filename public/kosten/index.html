@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>HOT-Rechner – 100/0, 75/25, 50/50 im Vergleich</title>
-<meta name="description" content="Holdover Time und Kosten für 100/0, 75/25 und 50/50 nebeneinander – direkt aus den FAA HOT Guidelines Winter 2026-2027. Welche Mischung reicht für die erwartete Rollzeit, und was spart sie?">
+<meta name="description" content="Holdover Time und Kosten für 100/0, 75/25 und 50/50 nebeneinander – direkt aus den FAA HOT Guidelines Winter 2026-2027. Kosten nur zur Information; die Wahl der Konzentration liegt bei Crew und Enteiser.">
 <style>
 :root{
   color-scheme:dark;
@@ -58,7 +58,6 @@ p{margin:0 0 14px}
 .row select:focus-visible{outline:2px solid var(--flood);outline-offset:3px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 10px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px}
-.card.best{border-color:var(--t4);box-shadow:0 0 0 1px var(--t4) inset}
 .card .ratio{font:600 13px/1 var(--f-mono);letter-spacing:.08em;color:var(--flood)}
 .card .hot{font:800 1.6rem/1.1 var(--f-display);font-variant-numeric:tabular-nums}
 .card .hot small{display:block;font:500 12.5px/1.3 var(--f-body);color:var(--soft);margin-top:2px}
@@ -68,7 +67,6 @@ p{margin:0 0 14px}
 .card .diff{font-size:13.5px;color:var(--soft)}
 .badge{display:inline-block;font:600 12.5px/1.25 var(--f-body);border-radius:6px;padding:4px 7px}
 .badge.ok{background:#173a2a;color:#9fe3bf}.badge.part{background:#3a3417;color:#f1e08f}.badge.no{background:#3e2116;color:#f7b48a}
-.verdict{background:var(--apron);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px;font-size:15.5px}
 .src{font-size:13px;color:var(--soft);margin:6px 0 0}
 .fn{font-size:13px;color:var(--soft);margin:4px 0 0}
 details.mixd{margin:14px 0}
@@ -90,12 +88,12 @@ footer p{margin:0 0 6px}
 
   <main>
     <div class="kicker">Übung · Kostenvergleich · Type II / III / IV</div>
-    <h1>Welche Mischung reicht – und was kostet sie?</h1>
+    <h1>Holdover Time und Kosten je Mischung</h1>
     <p class="lede">Holdover Time und Kosten für 100/0, 75/25 und 50/50 nebeneinander, für dieselben Bedingungen. Die Zeiten stammen unverändert aus den FAA HOT Guidelines; was die Tabelle nicht angibt, wird nicht geschätzt.</p>
 
-    <div class="warn"><strong>Die Konzentration richtet sich nach OAT, LOUT und benötigter Holdover Time – nicht nach dem Preis.</strong>
-      Verdünnte Mischungen haben meist kürzere Holdover Times und eine höhere LOUT; 50/50 ist bei Kälte oft nicht zulässig.
-      Type I wird nach Gefrierpunkt-Puffer gemischt und ist hier nicht enthalten. Maßgeblich sind die Guidelines, der Pilot und das De-Icing-Programm des Betreibers.</div>
+    <div class="warn"><strong>Die Wahl der Konzentration liegt bei Crew und Enteiser – nach OAT, LOUT, Wetter und benötigter Holdover Time, nicht nach dem Preis.</strong>
+      Die Kosten stehen hier nur zur Information; diese Seite empfiehlt keine Mischung. Referenz sind die offiziellen FAA HOT Guidelines
+      und das De-Icing-Programm des Betreibers. Type I wird nach Gefrierpunkt-Puffer gemischt und ist hier nicht enthalten.</div>
 
     <div class="panel">
       <h2>Bedingungen</h2>
@@ -120,7 +118,6 @@ footer p{margin:0 0 6px}
       <p class="est">Schneeintensität nach Sichtweite: FAA Table 57. Flugzeugkategorie laut Flugzeughersteller bzw. De-Icing-Programm.</p>
     </div>
 
-    <div id="verdict" class="verdict" aria-live="polite" hidden></div>
     <div id="out" class="grid3" aria-live="polite"><p class="est">Tabellen werden geladen …</p></div>
     <p id="src" class="src"></p>
     <div id="fns"></div>
@@ -135,7 +132,7 @@ footer p{margin:0 0 6px}
       </div>
     </details>
 
-    <p class="lede" style="font-size:15px">Im Einsatz zeigt die App <a href="/">HOT-Rechner</a> dieselben Werte mit Timer, METAR, Table 57, Allowance Times und LOUT-Warnungen. Diese Seite ist eine Planungshilfe und ersetzt nicht die Prüfung vor dem Start.</p>
+    <p class="lede" style="font-size:15px">Im Einsatz zeigt die App <a href="/">HOT-Rechner</a> dieselben Werte mit Timer, METAR, Table 57, Allowance Times und LOUT-Warnungen. Diese Seite dient der Übung und ersetzt weder die Original-Tabellen noch die Entscheidung von Crew und Enteiser.</p>
   </main>
 
   <footer>
@@ -180,16 +177,12 @@ function calc() {
   const needRaw = String($('need').value).trim(), need = needRaw === '' ? null : Math.max(0, num('need', 0));
   const cat = f.type === 3 ? (f.ramp_speed || 'high') : $('cat').value;
   const pf = Math.max(0, num('pf', 0)), pw = Math.max(0, num('pw', 0)), vol = Math.max(1, num('vol', 450));
-  if (!isFinite(oat)) { $('out').innerHTML = '<p class="est">Bitte eine Außentemperatur eingeben.</p>'; $('verdict').hidden = true; return; }
+  if (!isFinite(oat)) { $('out').innerHTML = '<p class="est">Bitte eine Außentemperatur eingeben.</p>'; return; }
 
   const res = CONCS.map(conc => {
     const p = parseInt(conc, 10), fl = vol * p / 100, w = vol - fl;
     return { conc, p, fl, w, cost: fl * pf + w * pw, r: HotEngine.hot(f, conc, oat, cond, { category: cat }) };
   });
-  const base = res[0].cost;
-  // günstigste Mischung, deren UNTERER Tabellenwert die benötigte Zeit abdeckt
-  let best = null;
-  if (need != null) for (const m of res) if (m.r.status === 'OK' && m.r.min >= need && (!best || m.cost < best.cost)) best = m;
 
   const notes = new Map();
   $('out').innerHTML = res.map(m => {
@@ -200,9 +193,9 @@ function calc() {
       if (r.note != null) { notes.set(r.note, r.noteText); hot += `<div class="meta">Fußnote ${r.note}</div>`; }
       if (r.genericSnowColumn) meta += '<div class="meta">Tabelle hat nur eine Schnee-Spalte</div>';
       if (need != null) {
-        if (r.min >= need) badge = `<span class="badge ok">${need} Min auch am unteren Wert gedeckt</span>`;
-        else if (r.max >= need) badge = `<span class="badge part">${need} Min nur am oberen Wert gedeckt</span>`;
-        else badge = `<span class="badge no">${need} Min nicht gedeckt</span>`;
+        if (r.min >= need) badge = `<span class="badge ok">${need} Min ≤ unterer Tabellenwert</span>`;
+        else if (r.max >= need) badge = `<span class="badge part">${need} Min zwischen unterem und oberem Wert</span>`;
+        else badge = `<span class="badge no">${need} Min > oberer Tabellenwert</span>`;
       }
     } else {
       hot = `<div class="nohot">${NO_HOT_TEXT[r.status] || 'Keine HOT in der FAA-Tabelle'}</div>`;
@@ -210,24 +203,12 @@ function calc() {
     if (r.lout != null) meta += `<div class="meta">LOUT ${deg(r.lout)}</div>`;
     else if (r.loutNotTested) meta += '<div class="meta">LOUT für diese Kategorie nicht getestet</div>';
     else if (f.generic && f.type !== 3) meta += '<div class="meta">LOUT: Herstellerangabe des Fluids beachten</div>';
-    const d = base - m.cost;
-    const diff = m.p === 100 ? 'Bezug' : res[0].r.status !== 'OK' ? '' : (d > 0.005 ? eur(d) + ' weniger als 100/0' : d < -0.005 ? eur(-d) + ' mehr als 100/0' : 'gleich wie 100/0');
-    // ohne HOT keine Kosten: eine nicht zulässige Mischung soll nicht als Ersparnis erscheinen
+    // ohne HOT keine Kosten; Kosten nur als Information, ohne Vergleich oder Wertung
     const price = r.status === 'OK'
-      ? `<div class="cost">${eur(m.cost)}</div><div class="diff">${diff}</div><div class="meta">${lit(m.fl)} Konzentrat + ${lit(m.w)} Wasser</div>`
+      ? `<div class="cost">${eur(m.cost)}</div><div class="meta">${lit(m.fl)} Konzentrat + ${lit(m.w)} Wasser</div>`
       : '';
-    return `<div class="card${best === m ? ' best' : ''}"><div class="ratio">${m.conc} · ${m.p} % Fluid</div>${hot}${badge}${meta}${price}</div>`;
+    return `<div class="card"><div class="ratio">${m.conc} · ${m.p} % Fluid</div>${hot}${badge}${meta}${price}</div>`;
   }).join('');
-
-  const v = $('verdict');
-  if (need == null) v.hidden = true;
-  else {
-    v.hidden = false;
-    v.innerHTML = best
-      ? `<strong>${best.conc}</strong> ist die günstigste Mischung, deren unterer Tabellenwert ${need} Min abdeckt` +
-        (best.p < 100 && res[0].r.status === 'OK' ? ` – ${eur(base - best.cost)} weniger als 100/0 bei ${lit(vol)}.` : '.')
-      : `Keine Mischung deckt ${need} Min am unteren Tabellenwert ab.`;
-  }
 
   const row = (res.find(m => m.r.row) || {}).r;
   const s = DATA.source;
