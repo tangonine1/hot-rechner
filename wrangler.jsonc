@@ -20,6 +20,9 @@
   ],
   // Problem reports (src/report.js): manufacturer address and sender. Secret BREVO_API_KEY is set in the
   // Cloudflare dashboard (Workers → hot-rechner → Settings → Variables and Secrets), never in this file.
+  // keep_vars: an upload must never remove variables set in the dashboard (BREVO_API_KEY belongs there as type
+  // "Secret" under Settings → Variables and Secrets – not under Settings → Build, that is only for building).
+  "keep_vars": true,
   "vars": {
     "REPORT_TO": "info@emb500.de",
     "REPORT_FROM": "fehlermeldung@emb500.de",
