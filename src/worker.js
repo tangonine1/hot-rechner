@@ -10,7 +10,7 @@
 // Seats per licence: public/fleet/seats.json (written by tools/fleet.py publish).
 
 import { handleAsk } from "./ask.js";
-import { handleReport, monthlyCheck } from "./report.js";
+import { handleReport, monthlyCheck, reportStatus } from "./report.js";
 
 const STALE = 60 * 24 * 3600 * 1000;
 const json = (body, status = 200) =>
@@ -33,6 +33,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/ask") return handleAsk(request, env);
     if (url.pathname === "/api/report") return handleReport(request, env);
+    if (url.pathname === "/api/report/status") return reportStatus(env);
     if (!url.pathname.startsWith("/api/fleet/")) return env.ASSETS.fetch(request);
     if (request.method !== "POST") return json({ error: "method" }, 405);
 

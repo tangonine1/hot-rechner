@@ -33,19 +33,35 @@ async function sha(s) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
 }
 
+// Diagnosis without logs (logs are off for privacy): GET /api/report/status shows the result of the last mail,
+// the last monthly check and the last rejected report. Only dates, short ids and error texts, no report content.
+export async function reportStatus(env) {
+  const get = async (k) => { const v = await env.FLEET.get(k); return v ? JSON.parse(v) : null; };
+  return json({
+    mail_konfiguriert: { BREVO_API_KEY: !!env.BREVO_API_KEY, REPORT_FROM: env.REPORT_FROM || null, REPORT_TO: !!env.REPORT_TO },
+    letzte_mail: await get("mail:last"), monatstest: await get("mailcheck:last"), letzte_ablehnung: await get("report:lastreject"),
+  });
+}
+
+const reject = async (env, error, status) => {
+  await env.FLEET.put("report:lastreject", JSON.stringify({ zeit: new Date().toISOString(), error, status }));
+  return json({ error }, status);
+};
+
 export async function handleReport(request, env) {
   if (request.method !== "POST") return json({ error: "method" }, 405);
   const len = Number(request.headers.get("content-length") || 0);
-  if (len > MAX_BYTES) return json({ error: "size" }, 413);
+  if (len > MAX_BYTES) return reject(env, "size", 413);
   const text = await request.text();
-  if (text.length > MAX_BYTES) return json({ error: "size" }, 413);
+  if (text.length > MAX_BYTES) return reject(env, "size", 413);
   let b;
-  try { b = JSON.parse(text); } catch { return json({ error: "body" }, 400); }
+  try { b = JSON.parse(text); } catch { return reject(env, "body", 400); }
 
   const id = String(b.meldung_id || "").toLowerCase();
-  if (b.v !== 1 || !UUID.test(id) || !(b.art in KINDS) || !(b.auswirkung in IMPACTS)) return json({ error: "input" }, 400);
+  if (b.v !== 1 || !UUID.test(id) || !(b.art in KINDS) || !(b.auswirkung in IMPACTS))
+    return reject(env, `input (v=${b.v}, id ok=${UUID.test(id)}, art=${str(b.art, 20)}, auswirkung=${str(b.auswirkung, 20)})`, 400);
   const copy = b.kopie_an ? String(b.kopie_an).trim() : null;
-  if (copy && (copy.length > 120 || !EMAIL.test(copy))) return json({ error: "kopie_an" }, 400);
+  if (copy && (copy.length > 120 || !EMAIL.test(copy))) return reject(env, "kopie_an", 400);
 
   const pics = (Array.isArray(b.anhaenge) ? b.anhaenge : []).slice(0, 2)
     .filter((a) => a && (a.typ === "screenshot" || a.typ === "foto") && typeof a.data === "string")
@@ -85,7 +101,15 @@ export async function handleReport(request, env) {
   await env.FLEET.put("rep:" + id, JSON.stringify(rec), { expirationTtl: TTL });
 
   // Mail failures do not fail the report: it is stored and can be read from KV. Only the error, no report data, is logged.
-  try { await mail(env, rec, pics); } catch (e) { console.error("Meldung nicht gemailt:", String(e && e.message || e)); }
+  // The result is kept in KV "mail:last" (see GET /api/report/status) and in the report itself.
+  let res;
+  try { res = await mail(env, rec, pics); } catch (e) {
+    res = { ok: false, error: String(e && e.message || e).slice(0, 300) };
+    console.error("Meldung nicht gemailt:", res.error);
+  }
+  res = { zeit: new Date().toISOString(), meldung: id.slice(0, 8), ...res };
+  await env.FLEET.put("mail:last", JSON.stringify(res));
+  await env.FLEET.put("rep:" + id, JSON.stringify({ ...rec, mail: res }), { expirationTtl: TTL });
   return json({ ok: true });
 }
 
@@ -111,7 +135,8 @@ function mailText(r) {
 }
 
 async function mail(env, r, pics) {
-  if (!env.BREVO_API_KEY || !env.REPORT_FROM || !env.REPORT_TO) return;
+  const missing = ["BREVO_API_KEY", "REPORT_FROM", "REPORT_TO"].filter((k) => !env[k]);
+  if (missing.length) return { ok: false, error: "nicht konfiguriert, fehlt: " + missing.join(", ") };
   const subject = `[HOT-App] ${KINDS[r.art]}${r.sicherheitsereignis ? " – Sicherheitsereignis" : ""} · ${r.meldung_id.slice(0, 8)}`;
   const to = String(env.REPORT_TO).split(",").map((e) => ({ email: e.trim() })).filter((e) => e.email);
   const send = (recipients) => brevo(env, {
@@ -121,6 +146,7 @@ async function mail(env, r, pics) {
   await send(to);
   // Separate mail for the flight operations, so they do not see the manufacturer's address and vice versa
   if (r.kopie_an) await send([{ email: r.kopie_an }]);
+  return { ok: true };
 }
 
 /** One mail through Brevo; throws with the HTTP status if Brevo refuses it (e.g. expired key = 401). */
