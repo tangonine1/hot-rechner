@@ -1,6 +1,6 @@
 {
  "format": 1,
- "published": "2026-11-22",
+ "published": "2026-11-29",
  "faa": {
   "document": "FAA Holdover Time Guidelines Winter 2026-2027",
   "issue": "Original Issue",
@@ -18,6 +18,19 @@
   "url": "https://hot.emb500.de/data/hot_data-2026-08-11-2026-08-11.json",
   "sha256": "b178935aa3dce7055565ffc77ce2dcb3737bd35c80b18a457bef58381a6a24fc",
   "bytes": 1204531,
+  "schema_version": 3
+ },
+ "tc": {
+  "document": "Transport Canada Holdover Time (HOT) Guidelines Winter 2026-2027",
+  "issue": "Original Issue",
+  "issue_date": "2026-08-11",
+  "url": "https://tc.canada.ca/en/aviation/general-operating-flight-rules/holdover-time-hot-guidelines-icing-anti-icing-aircraft",
+  "season": "2026-2027"
+ },
+ "package_tc": {
+  "url": "https://hot.emb500.de/data/hot_data_tc-2026-08-11-2026-08-11.json",
+  "sha256": "7bae2ebf20ec82503fe4c6eae328dfc625da106fc991642494a7c22d09ec8526",
+  "bytes": 1203117,
   "schema_version": 3
  }
 }
