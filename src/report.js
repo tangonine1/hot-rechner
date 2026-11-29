@@ -11,7 +11,7 @@
 // No IP address, no device id is stored.
 //
 // Mail (optional, via Brevo, Paris – EU): secret BREVO_API_KEY, variable REPORT_FROM (sender verified at Brevo,
-// currently info@emb500.de, display name REPORT_FROM_NAME) and REPORT_TO (manufacturer, currently info@emb500.de; change it here, not in the apps).
+// currently fehlermeldung@emb500.de, display name REPORT_FROM_NAME) and REPORT_TO (manufacturer, currently info@emb500.de; change it here, not in the apps).
 // "kopie_an" = address entered in the app by the flight operations; it gets the same mail (at most 20 a day).
 
 const TTL = 180 * 24 * 3600;

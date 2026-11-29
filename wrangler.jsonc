@@ -22,7 +22,7 @@
   // Cloudflare dashboard (Workers → hot-rechner → Settings → Variables and Secrets), never in this file.
   "vars": {
     "REPORT_TO": "info@emb500.de",
-    "REPORT_FROM": "info@emb500.de",
+    "REPORT_FROM": "fehlermeldung@emb500.de",
     "REPORT_FROM_NAME": "GMA Aviation Services"
   },
   // 1st of every month, 06:00 UTC: "Meldesystem läuft" mail to REPORT_TO (keeps the Brevo key alive, tests delivery)
