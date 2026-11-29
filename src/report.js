@@ -11,7 +11,7 @@
 // No IP address, no device id is stored.
 //
 // Mail (optional, via Brevo, Paris – EU): secret BREVO_API_KEY, variable REPORT_FROM (sender verified at Brevo,
-// e.g. meldungen@emb500.de) and REPORT_TO (manufacturer, currently info@emb500.de; change it here, not in the apps).
+// currently fehlermeldung@emb500.de, display name REPORT_FROM_NAME) and REPORT_TO (manufacturer, currently info@emb500.de; change it here, not in the apps).
 // "kopie_an" = address entered in the app by the flight operations; it gets the same mail (at most 20 a day).
 
 const TTL = 180 * 24 * 3600;
@@ -128,7 +128,7 @@ async function brevo(env, msg) {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify({ sender: { email: env.REPORT_FROM, name: "HOT-Rechner Meldungen" }, ...msg }),
+    body: JSON.stringify({ sender: { email: env.REPORT_FROM, name: env.REPORT_FROM_NAME || "GMA Aviation Services" }, ...msg }),
   });
   if (!res.ok) throw new Error(`Brevo HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
