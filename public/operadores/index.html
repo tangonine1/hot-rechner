@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora HOT – Información para operadores</title>
+<meta name="description" content="Datos para operadores que evalúan la Calculadora HOT para su programa de deshielo y su programa EFB: estado de certificación, tablas de la FAA o de Transport Canada, fuentes, verificación, actualizaciones, límites y alternativa.">
+<style>
+/* Same night-ramp look as the start page. The print rules at the end turn it into a plain black-on-white sheet:
+   the PDF offered for download is this page printed. */
+:root{
+  color-scheme:dark;
+  --night:#0a131c; --apron:#101c28; --panel:#132232; --line:#223447;
+  --ink:#e9eff5; --soft:#a9b8c6; --flood:#ffd68a;
+  --t1:#f39a3a; --t2:#e4d27a; --t3:#f2e22e; --t4:#34b277;
+  --f-display:"Segoe UI Variable Display","Segoe UI","Roboto Flex","Helvetica Neue",system-ui,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono","Roboto Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 var(--f-body);
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:var(--flood)}
+a:focus-visible{outline:2px solid var(--flood);outline-offset:3px}
+.wrap{max-width:52rem;margin:0 auto}
+.bar{display:flex;align-items:center;gap:16px;padding-block:20px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--f-display);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.logo i{display:block;width:26px;height:26px;border-radius:7px;background:conic-gradient(var(--t4) 0 25%,var(--t1) 0 50%,var(--t2) 0 75%,var(--t3) 0)}
+.bar nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+.bar nav a{color:var(--soft);text-decoration:none}
+.bar nav a:hover{color:var(--ink)}
+.kicker{font:600 13px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--flood)}
+h1{font:800 clamp(2rem,5.4vw,3.1rem)/1.06 var(--f-display);letter-spacing:-.025em;margin:14px 0 16px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--t4)}
+h2{font:800 1.45rem/1.15 var(--f-display);letter-spacing:-.01em;margin:44px 0 12px}
+p{margin:0 0 14px}
+.lede{font-size:1.1rem;color:var(--soft)}
+.status{border-left:4px solid var(--t4);background:var(--apron);padding:16px 20px;border-radius:0 12px 12px 0;margin:22px 0}
+.status strong{color:var(--ink)}
+.dl{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--f-body);padding:14px 18px;border-radius:10px;
+  text-decoration:none;background:var(--t4);color:#04150c;margin-top:6px}
+.dl:hover{background:#45c98a}
+.dl small{font-weight:500;opacity:.8}
+ul,ol{margin:0 0 14px;padding-left:1.3em}
+li{margin-bottom:6px}
+li strong,td strong{color:var(--ink)}
+.scroll{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:34rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+td:first-child{color:var(--ink);font-weight:600}
+td{color:var(--soft)}
+.asof{font:500 13px/1.4 var(--f-mono);color:var(--soft);margin-top:10px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-block:24px 40px;font-size:14px;color:var(--soft)}
+footer p{margin:0 0 6px}
+.printonly{display:none}
+@media (max-width:560px){.bar nav{display:none}}
+
+@page{size:A4;margin:16mm 16mm 18mm}
+@media print{
+  :root{color-scheme:light}
+  html,body{background:#fff;color:#111;font:9.6pt/1.38 "Helvetica Neue",Arial,sans-serif;padding:0}
+  .wrap{max-width:none}
+  .bar nav,.dl,.screenonly{display:none}
+  .printonly{display:block}
+  .bar{padding:0 0 6pt;border-bottom:1pt solid #999;margin-bottom:10pt}
+  .logo{color:#111;font-size:11pt}
+  .logo i{width:14pt;height:14pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .kicker{color:#555;font-size:8pt}
+  h1{font-size:20pt;margin:6pt 0 8pt;color:#111}
+  h1 em{color:#111}
+  h2{font-size:12pt;margin:11pt 0 4pt;color:#111;break-after:avoid}
+  p{margin:0 0 6pt}
+  .lede{font-size:10.5pt;color:#111}
+  .status{background:#f1f5f2;border-left:3pt solid #1d7a4f;padding:7pt 10pt;margin:8pt 0;border-radius:0;
+    print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .status strong,li strong,td strong{color:#111}
+  a{color:#111;text-decoration:none}
+  .src a::after{content:" – " attr(href);color:#444;font-size:8.5pt}
+  li{margin-bottom:2pt}
+  ul,ol{margin:0 0 6pt}
+  .scroll{overflow:visible}
+  table{min-width:0;font-size:9pt;break-inside:avoid}
+  th,td{padding:4pt 6pt;border-bottom:.6pt solid #bbb;color:#111}
+  th{color:#444;font-size:7.5pt}
+  td:first-child{color:#111}
+  .asof{color:#444;font-size:8.5pt}
+  footer{margin-top:14pt;border-top:1pt solid #999;padding:6pt 0 0;color:#333;font-size:8.5pt}
+}
+</style>
+<link rel="alternate" hreflang="en" href="https://hot.emb500.de/operators/">
+<link rel="alternate" hreflang="de" href="https://hot.emb500.de/flugbetriebe/">
+<link rel="alternate" hreflang="fr" href="https://hot.emb500.de/exploitants/">
+<link rel="alternate" hreflang="es" href="https://hot.emb500.de/operadores/">
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="logo" href="/"><i aria-hidden="true"></i>Calculadora HOT</a>
+    <nav aria-label="Navigation">
+      <a href="/">Inicio</a>
+      <a href="/anleitung/">Manual</a>
+      <a href="/datenschutz/">Privacidad</a>
+      <a href="/flugbetriebe/" hreflang="de" lang="de">Deutsch</a>
+      <a href="/exploitants/" hreflang="fr" lang="fr">Français</a>
+      <a href="/operators/" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+
+  <main>
+    <span class="kicker">Información para operadores</span>
+    <h1>Evaluar la Calculadora HOT para <em>su programa</em></h1>
+    <p class="lede">La Calculadora HOT es una ayuda de consulta de los tiempos de protección (holdover times) tras el deshielo y antihielo de aeronaves. Muestra los valores publicados por la FAA y Transport Canada para el fluido, la temperatura y la precipitación que introduce el piloto, y pone en marcha un temporizador desde el inicio de la aplicación del fluido.</p>
+
+    <p class="status"><strong>Estado de certificación:</strong> la aplicación no está certificada, y no existe ningún procedimiento de certificación para aplicaciones de tiempos de protección. No sustituye las directrices oficiales ni los procedimientos aprobados del operador. Esta hoja da al operador los datos necesarios para evaluar la aplicación en su propio programa de deshielo y su programa EFB.</p>
+
+    <a class="dl" href="Calculadora-HOT-Informacion-operadores.pdf" download>Descargar en PDF <small>5 páginas</small></a>
+    <p class="asof">Fecha: 29 de noviembre de 2026 · Datos de la aplicación: invierno 2026-2027</p>
+
+    <section>
+      <h2>Certificación y aprobación</h2>
+      <p>La aprobación corresponde al operador, no a la aplicación. Las autoridades aprueban o aceptan el programa de deshielo en tierra y el programa EFB de un operador. Una herramienta electrónica de tiempos de protección puede formar parte de ambos.</p>
+      <ul>
+        <li><strong>FAA:</strong> su guía sobre tiempos de protección trata las aplicaciones electrónicas (eHOT) como parte del plan de operaciones de invierno del operador.</li>
+        <li><strong>Transport Canada:</strong> la circular de asesoramiento 700-061 menciona una aplicación en un maletín de vuelo electrónico (EFB) como una forma de presentar los tiempos de protección por grado dentro del programa de deshielo de un operador.</li>
+        <li><strong>EASA:</strong> no publica tablas propias de tiempos de protección y remite a las directrices de la FAA y de Transport Canada (Safety Information Bulletin 2025-09).</li>
+      </ul>
+      <p>La clasificación de la aplicación dentro de un programa EFB es decisión del operador, acordada con su autoridad cuando sea necesario. El proveedor no se pronuncia sobre esa clasificación.</p>
+    </section>
+
+    <section>
+      <h2>Operaciones comerciales y no comerciales</h2>
+      <p>Los pasos formales dependen del tipo de operación. Los operadores no comerciales tienen menos obstáculos formales, pero la misma responsabilidad.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Operación</th><th>Lo que exige la normativa</th></tr></thead>
+        <tbody>
+          <tr><td>UE, transporte aéreo comercial (CAT)</td><td>Una aplicación EFB de tipo B requiere una aprobación específica de la autoridad competente (Part-SPA, Subpart M)</td></tr>
+          <tr><td>UE, no comercial, aeronaves complejas (Part-NCC)</td><td>Sin aprobación específica. El operador cumple por sí mismo los requisitos EFB de NCC.GEN.131, con su propia evaluación, procedimientos y formación</td></tr>
+          <tr><td>UE, no comercial, otras aeronaves (Part-NCO)</td><td>Sin aprobación específica. El piloto al mando es responsable del uso de dispositivos portátiles y aplicaciones (NCO.GEN.125)</td></tr>
+          <tr><td>FAA Part 91 (excepto subpart K)</td><td>Sin aprobación formal si se sigue la guía de la AC 91-78A</td></tr>
+          <tr><td>FAA Part 91K, 121, 125, 135</td><td>Autorización dentro del programa EFB del operador (AC 120-76)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Esto es un resumen, no asesoramiento jurídico. Prevalecen la normativa aplicable y los manuales propios del operador.</p>
+    </section>
+
+    <section>
+      <h2>Fuentes de datos</h2>
+      <p>Todos los valores proceden de tres publicaciones oficiales para la temporada en curso. El piloto elige si la aplicación usa las tablas de tiempos de protección de la FAA o de Transport Canada.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Contenido</th><th>Documento</th><th>Edición</th></tr></thead>
+        <tbody>
+          <tr><td>Tiempos de protección, tiempos de tolerancia (allowance times), escarcha, LOUT, aplicación de fluidos</td><td>FAA Holdover Time Guidelines Winter 2026-2027</td><td>Original Issue, 11 de agosto de 2026</td></tr>
+          <tr><td>Tiempos de protección publicados por Transport Canada (seleccionables en lugar de la FAA)</td><td>Transport Canada Holdover Time (HOT) Guidelines Winter 2026-2027</td><td>Original Issue, 11 de agosto de 2026</td></tr>
+          <tr><td>Tiempos de protección por grado para nieve</td><td>Transport Canada Degree-Specific Holdover Times (DSHOT) Winter 2026-2027</td><td>Original Issue, 11 de agosto de 2026</td></tr>
+        </tbody>
+      </table></div>
+      <p>La aplicación contiene 51 tablas: fluidos de tipo I, II, III y IV, genéricos y de marca, además del Appendix A para flaps y slats extendidos antes del deshielo, cada una en la versión de la FAA y de Transport Canada. Los datos DSHOT se incluyen para 49 fluidos.</p>
+    </section>
+
+    <section>
+      <h2>Cómo se obtienen los resultados</h2>
+      <p>La aplicación consulta valores; no usa ningún modelo propio. Cada tiempo de protección mostrado es un valor publicado por la FAA o Transport Canada, guardado como tabla en la aplicación.</p>
+      <ol>
+        <li>El piloto elige el fluido e introduce la temperatura y la precipitación, a mano o desde un METAR.</li>
+        <li>La aplicación elige la tabla y la celda correspondientes.</li>
+        <li>La aplicación muestra el tiempo de protección inferior y superior publicado y, en su caso, una advertencia.</li>
+      </ol>
+      <p>Cada resultado puede compararse con el documento original en aproximadamente un minuto. Las tablas están guardadas en la aplicación, por lo que los resultados no dependen de una conexión de datos.</p>
+    </section>
+
+    <section>
+      <h2>Tablas de la FAA o de Transport Canada</h2>
+      <p>El piloto elige qué directrices usa la aplicación: FAA (predeterminado) o Transport Canada. La elección es gratuita, se mantiene guardada y cada resultado indica qué tablas se usan.</p>
+      <ul>
+        <li><strong>Nunca automático:</strong> la aplicación nunca cambia por sí sola. En un aeródromo canadiense (código OACI que empieza por C) solo sugiere Transport Canada; el piloto decide.</li>
+        <li><strong>Marcado:</strong> cada tiempo de las tablas de Transport Canada lleva «TC», en el resultado, el temporizador, las notificaciones, el reloj y el registro de deshielo. La referencia de la fuente indica la tabla y la página de Transport Canada.</li>
+        <li><strong>Diferencias:</strong> las tablas de Transport Canada tienen el mismo formato que las de la FAA, pero son más cortas en 258 celdas (a menudo limitadas a 2:00), y la tabla de intensidad de nieve clasifica la nieve de forma más estricta en 3 celdas. Escarcha, tiempos de tolerancia, LOUT y la lista de fluidos de tipo I son idénticos.</li>
+        <li><strong>DSHOT</strong> funciona igual con ambas, limitado a la celda de la tabla activa.</li>
+      </ul>
+      <p>Qué tablas se aplican lo establece el programa de deshielo del operador, no la aplicación.</p>
+    </section>
+
+    <section>
+      <h2>Verificación y pruebas</h2>
+      <p>Ningún valor se introduce a mano, y ninguna versión se publica sin superar el conjunto completo de pruebas.</p>
+      <ul>
+        <li><strong>Extracción:</strong> las tablas se leen automáticamente de los documentos oficiales de la FAA y de Transport Canada y de la base de datos DSHOT de Transport Canada.</li>
+        <li><strong>Comprobación cruzada independiente:</strong> un segundo procedimiento independiente lee las mismas fuentes y se comparan ambos resultados.</li>
+        <li><strong>DSHOT:</strong> los valores se recalculan a partir de los coeficientes de regresión publicados por Transport Canada y se comparan con las tablas de la FAA y de Transport Canada. No se usan las filas que superarían el valor de la tabla.</li>
+        <li><strong>Pruebas automatizadas:</strong> unos 395 000 casos de prueba para cada juego de tablas (FAA y Transport Canada) comparan la lógica de consulta de la aplicación con una implementación de referencia independiente. Las versiones de Android e iPhone usan los mismos casos de prueba.</li>
+        <li><strong>Control de publicación:</strong> cada versión se prueba automáticamente; una versión que falla no se publica.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Funciones y límites</h2>
+      <p>La aplicación apoya la decisión; la decisión sigue siendo del piloto al mando. Un tiempo de protección es una estimación, y las comprobaciones obligatorias antes del despegue no cambian.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Función</th><th>Qué hace la aplicación</th><th>Qué queda a cargo de la tripulación</th></tr></thead>
+        <tbody>
+          <tr><td>Consulta del tiempo de protección</td><td>Muestra el rango publicado para el fluido, la temperatura y la precipitación elegidos</td><td>Confirmar producto, mezcla y condiciones reales</td></tr>
+          <tr><td>Elección de tablas</td><td>FAA o Transport Canada, elegido por el piloto; los tiempos de Transport Canada se marcan con «TC»</td><td>Usar las tablas que prescribe el programa del operador</td></tr>
+          <tr><td>Importación del METAR</td><td>Lee la temperatura, la visibilidad y la precipitación del METAR y deduce la intensidad de la nieve de la tabla de visibilidad de las directrices elegidas</td><td>Comparar con el ATIS y la precipitación real; un METAR puede estar desactualizado</td></tr>
+          <tr><td>Advertencia LOUT</td><td>Advierte cuando la temperatura exterior está por debajo de la temperatura mínima de uso operacional (LOUT) del fluido</td><td>Confirmar el fluido realmente aplicado</td></tr>
+          <tr><td>Temporizador y alarma</td><td>Cuenta desde el inicio de la aplicación del fluido y avisa en el límite inferior y superior, también con la pantalla bloqueada. Sigue tras una actualización o un fallo, las alarmas se vuelven a programar. El estado nunca es solo un color, también una palabra</td><td>Ajustes del teléfono como el modo silencio pueden silenciar los avisos</td></tr>
+          <tr><td>Comprobación de datos</td><td>Muestra antes del resultado todos los datos en una lista (aeródromo, tiempo, OAT, fluido, aeronave, tablas, flaps/slats); un toque abre el dato</td><td>Revisar la lista antes de fiarse del tiempo; confirmar la configuración inicial (categoría sin preselección)</td></tr>
+          <tr><td>Comprobación de mezcla de tipo I</td><td>Comprueba el margen de 10 °C respecto al punto de congelación</td><td>Usar el punto de congelación indicado por el proveedor de deshielo</td></tr>
+          <tr><td>DSHOT</td><td>Muestra tiempos por grado para nieve después de que el usuario confirme un aviso</td><td>Usar solo si está aprobado en el programa del operador</td></tr>
+          <tr><td>Registro de deshielo</td><td>Registra hora, aeropuerto, METAR y tiempo de protección; exportación en PDF</td><td>No es un registro oficial salvo que el operador lo defina como tal</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Versión de flota:</strong> para operadores con licencia de empresa, la aplicación puede configurarse, a petición, para ofrecer solo los fluidos de deshielo aprobados por el operador.</p>
+    </section>
+
+    <section>
+      <h2>Fallo y alternativa</h2>
+      <p>Si la aplicación falla o un resultado es dudoso, la tripulación usa las tablas oficiales incluidas en la documentación del operador. La aplicación es una ayuda adicional y nunca la única fuente a bordo.</p>
+      <ul>
+        <li><strong>Sin conexión de datos:</strong> todas las tablas están guardadas en la aplicación. Los datos meteorológicos se introducen a mano.</li>
+        <li><strong>Fallo del dispositivo o de la aplicación:</strong> volver a las tablas en papel o electrónicas del operador.</li>
+        <li><strong>Duda sobre un resultado:</strong> prevalece el documento oficial.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Protección de datos y conexiones</h2>
+      <p>La aplicación no necesita cuenta de usuario y no contiene publicidad, analítica ni seguimiento. El proveedor no recibe datos personales de los usuarios, salvo lo que un usuario decida enviar con «Informar de un problema».</p>
+      <ul>
+        <li><strong>Guardado solo en el dispositivo:</strong> ajustes, aeropuertos y fluidos usados recientemente, el temporizador en marcha y el registro de deshielo.</li>
+        <li><strong>Consulta meteorológica:</strong> la aplicación obtiene el METAR directamente de aviationweather.gov (US National Weather Service). Solo se envían códigos OACI.</li>
+        <li><strong>Comprobación de tablas:</strong> la aplicación descarga de hot.emb500.de un pequeño archivo firmado que indica las ediciones vigentes de la FAA y de Transport Canada. No se envía nada sobre el usuario ni el dispositivo.</li>
+        <li><strong>Informar de un problema (opcional):</strong> el usuario decide qué se envía. Puede enviarse una copia a una dirección del operador, por ejemplo al administrador EFB.</li>
+        <li><strong>Ubicación (opcional):</strong> se usa en el dispositivo para encontrar el aeropuerto más cercano. La posición no se guarda ni se transmite.</li>
+        <li><strong>Suscripción:</strong> gestionada por Google Play o el App Store de Apple.</li>
+      </ul>
+      <p class="screenonly">La <a href="/datenschutz/">política de privacidad</a> completa está disponible en cuatro idiomas.</p>
+      <p class="printonly">Política de privacidad completa: hot.emb500.de/datenschutz</p>
+    </section>
+
+    <section>
+      <h2>Actualizaciones y gestión de cambios</h2>
+      <p>Las tablas se reconstruyen a partir de cada nueva publicación de la FAA y de Transport Canada, al inicio de la temporada y tras cada revisión, con los mismos pasos de extracción y verificación.</p>
+      <ul>
+        <li><strong>Estado de los datos en la aplicación:</strong> el documento de origen, la edición y la fecha se muestran en la aplicación, y el usuario vuelve a confirmar el aviso legal en cada nueva temporada.</li>
+        <li><strong>Nuevas ediciones:</strong> al iniciarse y como máximo cada 6 horas, la aplicación comprueba en línea si la FAA o Transport Canada han publicado una edición más reciente y muestra un aviso a todos los usuarios, con o sin suscripción.</li>
+        <li><strong>Actualización automática de tablas (Pro):</strong> las nuevas tablas solo se usan después de que la aplicación haya comprobado la firma, la suma de verificación y una autoprueba integrada con varios miles de casos de referencia. Si alguna comprobación falla, la aplicación mantiene sus tablas integradas. Las tablas de la FAA y de Transport Canada se mantienen actualizadas, sea cual sea la elegida.</li>
+        <li><strong>Datos desactualizados:</strong> la aplicación marca las tablas como desactualizadas al terminar la temporada.</li>
+        <li><strong>Actualizaciones de la aplicación:</strong> siempre gratuitas, nuevas funciones y mejoras sin coste adicional.</li>
+        <li><strong>Actualizaciones de temporada:</strong> las tablas de cada nueva temporada forman parte de la suscripción Pro.</li>
+        <li><strong>Registro de cambios:</strong> la lista de cambios de cada versión está disponible a petición del proveedor.</li>
+        <li><strong>Plataformas:</strong> Android 8 o posterior e iPhone con iOS 16 o posterior; inglés, alemán, francés y español; °C o °F.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Incluir la aplicación en su programa</h2>
+      <p>Estos pasos son una sugerencia; los procedimientos del operador y su autoridad deciden lo que se requiere.</p>
+      <ol>
+        <li>Describir la aplicación en el programa de deshielo como ayuda para determinar los tiempos de protección, con las tablas oficiales como referencia y alternativa.</li>
+        <li>Establecer si las tripulaciones usan las tablas de la FAA o de Transport Canada.</li>
+        <li>Evaluar y clasificar la aplicación en el programa EFB con esta hoja y el manual.</li>
+        <li>Comparar una muestra de resultados con las tablas oficiales y conservar el registro.</li>
+        <li>Decidir si se usa DSHOT y obtener la aprobación necesaria.</li>
+        <li>Instruir a las tripulaciones sobre el uso, los límites y la alternativa.</li>
+        <li>Definir cómo se mantiene actualizada la aplicación, al inicio de cada temporada y tras las revisiones.</li>
+      </ol>
+      <p class="screenonly">El <a href="/anleitung/">manual</a> explica cada función paso a paso.</p>
+      <p class="printonly">Manual: hot.emb500.de/anleitung</p>
+    </section>
+
+    <section>
+      <h2>Contacto</h2>
+      <p>GMA Aviation Services, Guido Marhenke, 348 Allée Nicolas Greff, 57600 Oeting, Francia. Correo electrónico: <a href="mailto:info@emb500.de?subject=Calculadora%20HOT%20%E2%80%93%20consulta%20operador">info@emb500.de</a>. Documentación y apoyo para la evaluación por parte de un operador, a petición.</p>
+    </section>
+
+    <section>
+      <h2>Fuentes</h2>
+      <ul class="src">
+        <li><a href="https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/" rel="noopener">FAA Aircraft Ground Deicing: Holdover Time Guidelines</a></li>
+        <li><a href="https://tc.canada.ca/en/aviation/general-operating-flight-rules/holdover-time-hot-guidelines" rel="noopener">Transport Canada: Holdover Time Guidelines</a></li>
+        <li><a href="https://tc.canada.ca/en/aviation/reference-centre/advisory-circulars/advisory-circular-ac-no-ac-700-061" rel="noopener">Transport Canada Advisory Circular 700-061: Degree-Specific Holdover Times</a></li>
+        <li><a href="https://ad.easa.europa.eu/ad/2025-09" rel="noopener">EASA Safety Information Bulletin 2025-09</a></li>
+        <li><a href="https://www.easa.europa.eu/document-library/easy-access-rules/online-publications/easy-access-rules-air-operations" rel="noopener">EASA Easy Access Rules for Air Operations</a></li>
+        <li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_91-78A.pdf" rel="noopener">FAA Advisory Circular 91-78A</a></li>
+        <li><a href="https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_120-76E_FAA_Web.pdf" rel="noopener">FAA Advisory Circular 120-76E</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>GMA Aviation Services</strong> · hot.emb500.de/operadores · Fecha: 29 de noviembre de 2026</p>
+    <p class="screenonly"><a href="/">Inicio</a> · <a href="/datenschutz/">Política de privacidad</a> · <a href="/nutzungsbedingungen/">Condiciones de uso</a> · Sin relación con la FAA, Transport Canada ni la EASA. Esta página no usa cookies. Las visitas se cuentan con Cloudflare Web Analytics sin cookies (véase la política de privacidad).</p>
+    <p class="printonly">La Calculadora HOT es una ayuda de consulta. No sustituye las directrices oficiales ni los procedimientos aprobados del operador. Sin relación con la FAA, Transport Canada ni la EASA.</p>
+  </footer>
+</div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47ca10a6637b43abb8ad7bc5973527b3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
