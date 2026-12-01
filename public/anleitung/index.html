@@ -68,14 +68,14 @@ a{color:var(--accent)}
       <li>Die App fragt nach Berechtigungen. <strong>Benachrichtigungen</strong> sind nötig, sonst kann der Alarm nicht angezeigt werden. <strong>Exakte Alarme</strong> sorgen dafür, dass der Alarm pünktlich kommt; ohne sie kann er sich um einige Minuten verspäten (die App weist darauf hin). Der <strong>Vollbild-Alarm</strong> (Android 14 und neuer) lässt den Alarm wie einen Wecker über dem Sperrbildschirm erscheinen. Der <strong>ungefähre Standort</strong> ist freiwillig (siehe Abschnitt 4).</li>
       <li>Falls Alarme bei „Nicht stören“ oder einem Fokus-Modus stumm bleiben: Den HOT-Rechner dort als Ausnahme erlauben (Android: Einstellungen → Modi bzw. Nicht stören → Apps). Die App übergeht keine Stummschaltung von selbst.</li>
       <li>Die Sprache ist standardmäßig die Handysprache (Deutsch, Englisch, Französisch, Spanisch). Oben gibt es einen Sprachknopf, solange kein Timer läuft.</li>
+      <li><strong>Einrichtung:</strong> Danach fragt eine Seite einmal vier Dinge: Flugzeugkategorie (ohne Vorauswahl), Tabellen FAA oder Transport Canada und °C oder °F (in den USA wird °F vorgeschlagen). Alles lässt sich später ändern; wer die Kategorie schon gewählt hatte, sieht die Seite nicht.</li>
     </ol>
 
     <h2>3. Der Ablauf in Kürze</h2>
     <ol>
       <li><strong>„Fluid-Start jetzt“</strong> antippen, wenn die letzte Fluid-Anwendung beginnt (bei Two-Step: der zweite Schritt). Die HOT kannst du danach in Ruhe wählen.</li>
       <li><strong>Wetter-Karte</strong>: Flugplatz und METAR, Niederschlag bzw. Frost, Außentemperatur (OAT).</li>
-      <li><strong>Flugzeug-Karte</strong>: Kategorie wählen, bei Bedarf Flaps/Slats-Schalter.</li>
-      <li><strong>Fluid-Karte</strong>: Fluid und Konzentration wählen.</li>
+      <li><strong>Fluid und Flugzeug</strong>: Tippe in der Liste „Eingaben – bitte prüfen“ auf die Zeile Fluid (Fluid und Konzentration) oder Flugzeug (Kategorie, Tabellen, Flaps/Slats). Die Eingabe öffnet sich als Fenster von unten, „Fertig“ schließt es.</li>
       <li><strong>Ergebnis</strong> ablesen: Die Leiste am unteren Rand zeigt untere und obere Grenze der HOT. Mit „Details“ klappst du das ganze Ergebnis auf.</li>
       <li><strong>„HOT für laufenden Timer übernehmen“</strong>: Der Timer zählt jetzt bis zur nächsten Grenze und alarmiert.</li>
     </ol>
@@ -99,7 +99,7 @@ a{color:var(--accent)}
     <p>Die Einheit lässt sich zwischen °C und °F umstellen. Weil eine verwechselte Einheit gefährlich ist, erscheint ein großer Dialog mit der umgerechneten OAT. Er schließt nur mit „Verstanden“ oder „Rückgängig“. Prüfe, dass jede Temperatur ab jetzt in der neuen Einheit eingegeben wird.</p>
 
     <h2>5. Flugzeug</h2>
-    <p>Wähle die <strong>Kategorie des aerodynamischen Tests</strong>: High, Middle oder Low (Vr ≥ 100 / 80 / 60 kt). Die Kategorie gibt an, ab welcher Rotationsgeschwindigkeit das Fluid getestet wurde; die Bereiche überschneiden sich, ein Low-Speed-Wert gilt auch für schnellere Flugzeuge. Die Knotenwerte sind Richtwerte, die FAA-Tabellen nennen keine. <strong>Maßgeblich sind die Angaben des Flugzeugherstellers; im Zweifel Low Speed</strong> (so die FAA). Nach der ersten Wahl klappt die Karte zu einer Zeile zusammen; mit „✎ ändern“ öffnest du sie wieder.</p>
+    <p>Wähle die <strong>Kategorie des aerodynamischen Tests</strong>: High, Middle oder Low (Vr ≥ 100 / 80 / 60 kt). Die Kategorie gibt an, ab welcher Rotationsgeschwindigkeit das Fluid getestet wurde; die Bereiche überschneiden sich, ein Low-Speed-Wert gilt auch für schnellere Flugzeuge. Die Knotenwerte sind Richtwerte, die FAA-Tabellen nennen keine. <strong>Maßgeblich sind die Angaben des Flugzeugherstellers; im Zweifel Low Speed</strong> (so die FAA). Die Eingabe öffnest du aus der Liste „Eingaben – bitte prüfen“ (Zeile Flugzeug); sie erscheint als Fenster von unten, „Fertig“ schließt sie.</p>
     <p><strong>Flaps/Slats vor dem Enteisen ausgefahren:</strong> Dieser Schalter bleibt immer sichtbar, weil du ihn bei jeder Enteisung neu entscheidest. Ist er an, reduziert die App Holdover- und Allowance Times auf 76 % (Appendix A). Die Standardzeiten gelten, wenn Flaps/Slats so spät vor dem Start gesetzt werden, wie es die Sicherheit erlaubt.</p>
     <p>Bei Pro findest du in der Flugzeug-Karte außerdem den Schalter „DSHOT anzeigen“ (Abschnitt 9).</p>
 
@@ -124,7 +124,7 @@ a{color:var(--accent)}
 
     <h2>7. Das Ergebnis lesen</h2>
     <p>Die Ergebnis-Karte zeigt die Holdover Time als <strong>Spanne mit unterer und oberer Grenze</strong> in Stunden:Minuten. Die untere Grenze gilt für die stärkere, die obere für die schwächere Niederschlagsrate dieser Intensität. Darunter steht die Quelle (FAA-Tabelle und Seite). Bei Frost, und wenn nur ein Wert besteht, gibt es eine einzelne Grenze.</p>
-    <p>Über dem Ergebnis steht die Karte <strong>„Eingaben – bitte prüfen“</strong> mit allem, worauf die HOT beruht: Flugplatz, Wetter, OAT, Fluid, Konzentration, Flugzeug, Flaps/Slats. <strong>Tippe auf eine Zeile, und die App springt zur passenden Eingabe</strong>, falls etwas nicht stimmt. Wirf diesen Blick auf die Karte, bevor du dich auf die Zeit verlässt.</p>
+    <p>In der Startansicht steht unter dem Wetter die Liste <strong>„Eingaben – bitte prüfen“</strong> mit allem, worauf die HOT beruht: Flugplatz, Wetter, OAT, Fluid, Konzentration, Flugzeug, Flaps/Slats. <strong>Tippe auf eine Zeile, und die App öffnet die passende Eingabe</strong>, falls etwas nicht stimmt. Wirf diesen Blick auf die Karte, bevor du dich auf die Zeit verlässt.</p>
     <p><strong>Meldungen statt Zeit:</strong> Gibt es keine Zeit, sagt die App warum, z. B. keine HOT für starken Schnee, Eiskörner, mäßigen/starken gefrierenden Regen oder Hagel; keine HOT bei 0 °C und darunter für bestimmte Bedingungen; Temperatur oder Konzentration nicht in der Tabelle; Fluid nicht getestet („N/A“). Dann gilt: <strong>keine HOT verfügbar, nicht schätzen.</strong></p>
     <p><strong>LOUT</strong> (Lowest Operational Use Temperature) ist die niedrigste Außentemperatur, bei der das Fluid für deine Flugzeugkategorie benutzt werden darf. Liegt die OAT darunter, zeigt die App eine rote Warnung: <strong>dieses Fluid darf nicht verwendet werden</strong>. Die LOUT-Warnungen sind immer kostenlos. Mit „ⓘ LOUT“ siehst du die Erklärung.</p>
     <p><strong>Woher kommt die LOUT?</strong> Sie steht in den FAA-Guidelines und stammt vom Fluid-Hersteller, getrennt nach Fluid, Konzentration und Flugzeugkategorie (High, Middle, Low):</p>
@@ -158,6 +158,8 @@ a{color:var(--accent)}
       <li><strong>rot:</strong> HOT überschritten – Contamination Check bzw. erneut enteisen</li>
     </ul>
     <p>Solange du noch keine HOT übernommen hast, läuft nur die Zeit seit Fluid-Start.</p>
+    <p>Die Farbe steht nie allein: Grün und Gelb stehen zusätzlich als kurzes Wort neben der Startzeit („innerhalb HOT“, „zwischen den Grenzen“), bei Rot und ohne HOT als ganzer Satz.</p>
+    <p><strong>Update oder Absturz:</strong> Der Timer ist ein gespeicherter Startzeitpunkt, die Alarme sind beim System eingeplant. Nach einem App-Update oder einem Absturz läuft der Timer weiter; die App plant die Alarme beim Start neu ein. Startet die Android-App nach einem Absturz, bietet sie an, einen kurzen Absturzbericht zu senden.</p>
     <p>Der Knopf „HOT für laufenden Timer übernehmen“ erscheint nur, wenn die berechnete HOT von der im Timer abweicht. Ändern sich die Bedingungen, meldet das auch die Ergebnis-Leiste (Abschnitt 3).</p>
     <h3>Alarme</h3>
     <p>Mit Spanne: Vorwarnung <strong>5 Minuten vor der unteren Grenze</strong>, Alarm bei der <strong>unteren</strong> und Daueralarm bei der <strong>oberen Grenze</strong> („HOT ABGELAUFEN“). Bei nur einem Wert (z. B. Frost): Vorwarnung 5 Minuten vorher und „HOT ABGELAUFEN“ bei Ablauf. Die Alarme laufen auch bei geschlossener App und gesperrtem Telefon; bei Ablauf erscheint, wenn erlaubt, ein roter Vollbild-Alarm mit „OK“ und „App öffnen“. Der Countdown steht zusätzlich lautlos in der Statusleiste und auf dem Sperrbildschirm.</p>
@@ -211,14 +213,14 @@ a{color:var(--accent)}
       <li>The app asks for permissions. <strong>Notifications</strong> are required, otherwise the alarm cannot be displayed. <strong>Exact alarms</strong> make sure the alarm arrives on time; without them it can be delayed by a few minutes (the app points this out). The <strong>full-screen alarm</strong> (Android 14 and later) lets the alarm appear over the lock screen like an alarm clock. The <strong>approximate location</strong> is optional (see section 4).</li>
       <li>If alarms stay silent in “Do not disturb” or a focus mode: allow the HOT Calculator as an exception there (Android: Settings → Modes or Do not disturb → Apps). The app does not override a silent mode by itself.</li>
       <li>The language defaults to the phone language (German, English, French, Spanish). There is a language button at the top as long as no timer is running.</li>
+      <li><strong>Setup:</strong> After that, one page asks four things once: aircraft category (no preselection), FAA or Transport Canada tables, and °C or °F (°F is suggested in the USA). Everything can be changed later; anyone who has already chosen a category does not see the page.</li>
     </ol>
 
     <h2>3. The workflow in brief</h2>
     <ol>
       <li>Tap <strong>“Fluid start now”</strong> when the last fluid application begins (for two-step: the second step). You can choose the HOT afterwards in your own time.</li>
       <li><strong>Weather card</strong>: airport and METAR, precipitation or frost, outside air temperature (OAT).</li>
-      <li><strong>Aircraft card</strong>: choose the category, use the flaps/slats switch if needed.</li>
-      <li><strong>Fluid card</strong>: choose fluid and concentration.</li>
+      <li><strong>Fluid and aircraft</strong>: in the list “Inputs – please check” tap the Fluid line (fluid and concentration) or the Aircraft line (category, tables, flaps/slats). The input opens as a sheet from below, “Done” closes it.</li>
       <li>Read the <strong>result</strong>: the bar at the bottom shows the lower and upper limit of the HOT. “Details” opens the full result.</li>
       <li><strong>“Apply HOT to running timer”</strong>: the timer now counts to the next limit and alarms.</li>
     </ol>
@@ -242,7 +244,7 @@ a{color:var(--accent)}
     <p>The unit can be switched between °C and °F. Because a mixed-up unit is dangerous, a large dialog with the converted OAT appears. It only closes with “Understood” or “Undo”. Check that every temperature from now on is entered in the new unit.</p>
 
     <h2>5. Aircraft</h2>
-    <p>Choose the <strong>aerodynamic test category</strong>: High, Middle or Low (Vr ≥ 100 / 80 / 60 kt). The category states from which rotation speed the fluid was tested; the ranges overlap, and a low-speed value also applies to faster aircraft. The knot values are rules of thumb; the FAA tables give none. <strong>The aircraft manufacturer’s data prevails; when in doubt, Low Speed</strong> (as the FAA says). After the first choice the card collapses to one line; “✎ change” opens it again.</p>
+    <p>Choose the <strong>aerodynamic test category</strong>: High, Middle or Low (Vr ≥ 100 / 80 / 60 kt). The category states from which rotation speed the fluid was tested; the ranges overlap, and a low-speed value also applies to faster aircraft. The knot values are rules of thumb; the FAA tables give none. <strong>The aircraft manufacturer’s data prevails; when in doubt, Low Speed</strong> (as the FAA says). You open it from the list “Inputs – please check” (Aircraft line); it appears as a sheet from below, “Done” closes it.</p>
     <p><strong>Flaps/slats extended before de-icing:</strong> This switch is always visible because you decide it anew for each de-icing. When it is on, the app reduces holdover and allowance times to 76 % (Appendix A). The standard times apply if flaps/slats are set as close to departure as safety allows.</p>
     <p>With Pro, the aircraft card also has the “Show DSHOT” switch (section 9).</p>
 
@@ -267,7 +269,7 @@ a{color:var(--accent)}
 
     <h2>7. Reading the result</h2>
     <p>The result card shows the holdover time as a <strong>range with a lower and an upper limit</strong> in hours:minutes. The lower limit applies to the heavier, the upper limit to the lighter precipitation rate of that intensity. Below it is the source (FAA table and page). For frost, and when only one value exists, there is a single limit.</p>
-    <p>Above the result is the card <strong>“Inputs – please check”</strong> with everything the HOT is based on: airport, weather, OAT, fluid, concentration, aircraft, flaps/slats. <strong>Tap a line and the app jumps to the matching input</strong> if something is wrong. Take this look at the card before you rely on the time.</p>
+    <p>On the start view, below the weather, is the list <strong>“Inputs – please check”</strong> with everything the HOT is based on: airport, weather, OAT, fluid, concentration, aircraft, flaps/slats. <strong>Tap a line and the app opens the matching input</strong> if something is wrong. Take this look at the card before you rely on the time.</p>
     <p><strong>Messages instead of a time:</strong> If there is no time, the app says why, e.g. no HOT for heavy snow, ice pellets, moderate/heavy freezing rain or hail; no HOT at 0 °C and below for certain conditions; temperature or concentration not in the table; fluid not tested (“N/A”). Then the rule is: <strong>no HOT available, do not estimate.</strong></p>
     <p><strong>LOUT</strong> (Lowest Operational Use Temperature) is the lowest outside air temperature at which the fluid may be used for your aircraft category. If the OAT is below it, the app shows a red warning: <strong>do not use this fluid</strong>. The LOUT warnings are always free. “ⓘ LOUT” shows the explanation.</p>
     <p><strong>Where does the LOUT come from?</strong> It is given in the FAA guidelines and comes from the fluid manufacturer, separately for fluid, concentration and aircraft category (High, Middle, Low):</p>
@@ -301,6 +303,8 @@ a{color:var(--accent)}
       <li><strong>red:</strong> HOT exceeded – contamination check or de-ice again</li>
     </ul>
     <p>As long as you have not yet applied a HOT, only the time since fluid start runs.</p>
+    <p>The colour is never the only sign: green and yellow also appear as a short word next to the start time (“within HOT”, “between limits”); red and “no HOT” show a full sentence.</p>
+    <p><strong>Update or crash:</strong> The timer is a stored start time and the alarms are scheduled with the system. After an app update or a crash the timer keeps running; the app schedules the alarms again at start. If the Android app was stopped by a crash, it offers to send a short crash report.</p>
     <p>The button “Apply HOT to running timer” only appears when the calculated HOT differs from the one in the timer. If the conditions change, the result bar reports that as well (section 3).</p>
     <h3>Alarms</h3>
     <p>With a range: advance warning <strong>5 minutes before the lower limit</strong>, alarm at the <strong>lower</strong> limit and continuous alarm at the <strong>upper limit</strong> (“HOT EXPIRED”). With a single value (e.g. frost): advance warning 5 minutes before and “HOT EXPIRED” at expiry. The alarms also run with the app closed and the phone locked; at expiry a red full-screen alarm with “OK” and “Open app” appears, if allowed. The countdown is also shown silently in the status bar and on the lock screen.</p>
@@ -354,14 +358,14 @@ a{color:var(--accent)}
       <li>L’application demande des autorisations. Les <strong>notifications</strong> sont nécessaires, sinon l’alarme ne peut pas s’afficher. Les <strong>alarmes exactes</strong> garantissent que l’alarme sonne à l’heure ; sans elles, elle peut avoir quelques minutes de retard (l’application le signale). L’<strong>alarme plein écran</strong> (Android 14 et suivants) fait apparaître l’alarme au-dessus de l’écran de verrouillage, comme un réveil. La <strong>position approximative</strong> est facultative (voir section 4).</li>
       <li>Si les alarmes restent muettes en mode « Ne pas déranger » ou en mode Concentration : autorisez HOT-Rechner comme exception à cet endroit (Android : Paramètres → Modes ou Ne pas déranger → Applications). L’application ne contourne pas d’elle-même un mode silencieux.</li>
       <li>La langue est par défaut celle du téléphone (allemand, anglais, français, espagnol). Un bouton de langue se trouve en haut tant qu’aucun minuteur ne tourne.</li>
+      <li><strong>Réglages initiaux :</strong> Ensuite, une page pose une seule fois quatre questions : catégorie d’aéronef (sans présélection), tables FAA ou Transport Canada, et °C ou °F (°F est proposé aux États-Unis). Tout peut être modifié plus tard ; qui a déjà choisi une catégorie ne voit pas cette page.</li>
     </ol>
 
     <h2>3. Le déroulement en bref</h2>
     <ol>
       <li>Appuyer sur <strong>« Début du liquide maintenant »</strong> quand la dernière application de liquide commence (en deux temps : la seconde étape). Tu peux choisir la HOT ensuite, tranquillement.</li>
       <li><strong>Carte Météo</strong> : aéroport et METAR, précipitations ou givre, température extérieure (OAT).</li>
-      <li><strong>Carte Aéronef</strong> : choisir la catégorie, au besoin l’interrupteur volets/becs.</li>
-      <li><strong>Carte Liquide</strong> : choisir le liquide et la concentration.</li>
+      <li><strong>Liquide et aéronef</strong> : dans la liste « Saisies – à vérifier », touchez la ligne Liquide (liquide et concentration) ou Aéronef (catégorie, tables, volets/becs). La saisie s’ouvre comme une fenêtre par le bas, « Terminé » la ferme.</li>
       <li>Lire le <strong>résultat</strong> : la barre en bas affiche la limite inférieure et supérieure de la HOT. « Détails » ouvre le résultat complet.</li>
       <li><strong>« Appliquer la HOT à la minuterie »</strong> : la minuterie compte jusqu’à la prochaine limite et déclenche l’alarme.</li>
     </ol>
@@ -385,7 +389,7 @@ a{color:var(--accent)}
     <p>L’unité peut être basculée entre °C et °F. Une unité confondue étant dangereuse, une grande boîte de dialogue affiche l’OAT convertie. Elle ne se ferme qu’avec « Compris » ou « Annuler ». Vérifiez que chaque température est désormais saisie dans la nouvelle unité.</p>
 
     <h2>5. Aéronef</h2>
-    <p>Choisissez la <strong>catégorie d’essai aérodynamique</strong> : High, Middle ou Low (Vr ≥ 100 / 80 / 60 kt). La catégorie indique à partir de quelle vitesse de rotation le liquide a été testé ; les plages se chevauchent, et une valeur Low Speed vaut aussi pour des aéronefs plus rapides. Les valeurs en nœuds sont indicatives, les tables FAA n’en donnent pas. <strong>Les indications du constructeur de l’aéronef prévalent ; en cas de doute, Low Speed</strong> (ainsi que le dit la FAA). Après le premier choix, la carte se réduit à une ligne ; « ✎ modifier » la rouvre.</p>
+    <p>Choisissez la <strong>catégorie d’essai aérodynamique</strong> : High, Middle ou Low (Vr ≥ 100 / 80 / 60 kt). La catégorie indique à partir de quelle vitesse de rotation le liquide a été testé ; les plages se chevauchent, et une valeur Low Speed vaut aussi pour des aéronefs plus rapides. Les valeurs en nœuds sont indicatives, les tables FAA n’en donnent pas. <strong>Les indications du constructeur de l’aéronef prévalent ; en cas de doute, Low Speed</strong> (ainsi que le dit la FAA). Vous l’ouvrez depuis la liste « Saisies – à vérifier » (ligne Aéronef) ; elle apparaît comme une fenêtre par le bas, « Terminé » la ferme.</p>
     <p><strong>Volets/becs sortis avant le dégivrage :</strong> cet interrupteur reste toujours visible, car vous le décidez à neuf à chaque dégivrage. Activé, il ramène les durées d’efficacité et les temps de tolérance à 76 % (Appendix A). Les durées normales s’appliquent si les volets/becs sont sortis aussi près du départ que la sécurité le permet.</p>
     <p>Avec Pro, la carte Aéronef contient aussi l’interrupteur « Afficher DSHOT » (section 9).</p>
 
@@ -410,7 +414,7 @@ a{color:var(--accent)}
 
     <h2>7. Lire le résultat</h2>
     <p>La carte de résultat affiche la durée d’efficacité sous forme de <strong>plage avec limite inférieure et limite supérieure</strong>, en heures:minutes. La limite inférieure vaut pour le taux de précipitation le plus fort, la limite supérieure pour le plus faible de cette intensité. En dessous figure la source (table FAA et page). Pour le givre, et lorsqu’une seule valeur existe, il n’y a qu’une seule limite.</p>
-    <p>Au-dessus du résultat se trouve la carte <strong>« Saisies – à vérifier »</strong> avec tout ce sur quoi repose la HOT : aéroport, météo, OAT, liquide, concentration, aéronef, volets/becs. <strong>Touche une ligne : l’application saute à la saisie correspondante</strong> si quelque chose ne va pas. Jette ce coup d’œil à la carte avant de te fier à la durée.</p>
+    <p>Sur l’écran de départ, sous la météo, se trouve la liste <strong>« Saisies – à vérifier »</strong> avec tout ce sur quoi repose la HOT : aéroport, météo, OAT, liquide, concentration, aéronef, volets/becs. <strong>Touche une ligne : l’application ouvre la saisie correspondante</strong> si quelque chose ne va pas. Jette ce coup d’œil à la carte avant de te fier à la durée.</p>
     <p><strong>Messages à la place d’une durée :</strong> s’il n’y a pas de durée, l’application dit pourquoi, p. ex. pas de HOT pour la neige forte, les granules de glace, la pluie verglaçante modérée/forte ou la grêle ; pas de HOT à 0 °C et moins pour certaines conditions ; température ou concentration absente de la table ; liquide non testé (« N/A »). Alors la règle est : <strong>aucune HOT disponible, ne pas estimer.</strong></p>
     <p>La <strong>LOUT</strong> (Lowest Operational Use Temperature) est la température extérieure la plus basse à laquelle le liquide peut être utilisé pour votre catégorie d’aéronef. Si l’OAT est inférieure, l’application affiche un avertissement rouge : <strong>ne pas utiliser ce liquide</strong>. Les avertissements LOUT sont toujours gratuits. « ⓘ LOUT » affiche l’explication.</p>
     <p><strong>D’où vient la LOUT ?</strong> Elle figure dans les lignes directrices de la FAA et provient du fabricant du liquide, séparément pour chaque liquide, concentration et catégorie d’aéronef (High, Middle, Low) :</p>
@@ -444,6 +448,8 @@ a{color:var(--accent)}
       <li><strong>rouge :</strong> HOT dépassée – contrôle de contamination ou nouveau dégivrage</li>
     </ul>
     <p>Tant que vous n’avez pas encore appliqué de HOT, seul le temps écoulé depuis le début du liquide défile.</p>
+    <p>La couleur n’est jamais le seul signe : vert et jaune apparaissent aussi comme un mot court à côté de l’heure de début (« dans la HOT », « entre les limites ») ; rouge et « pas de HOT » affichent une phrase complète.</p>
+    <p><strong>Mise à jour ou plantage :</strong> Le minuteur est une heure de début enregistrée, les alarmes sont programmées auprès du système. Après une mise à jour ou un plantage, le minuteur continue ; l’application reprogramme les alarmes au démarrage. Si l’application Android s’est arrêtée à cause d’un plantage, elle propose d’envoyer un court rapport.</p>
     <p>Le bouton « Appliquer la HOT à la minuterie » n’apparaît que si la HOT calculée diffère de celle de la minuterie. Si les conditions changent, la barre de résultat le signale aussi (section 3).</p>
     <h3>Alarmes</h3>
     <p>Avec une plage : préavis <strong>5 minutes avant la limite inférieure</strong>, alarme à la limite <strong>inférieure</strong> et alarme continue à la limite <strong>supérieure</strong> (« HOT ÉCOULÉE »). Avec une seule valeur (p. ex. givre) : préavis 5 minutes avant et « HOT ÉCOULÉE » à l’expiration. Les alarmes fonctionnent aussi application fermée et téléphone verrouillé ; à l’expiration apparaît, si autorisée, une alarme rouge plein écran avec « OK » et « Ouvrir l’app ». Le compte à rebours s’affiche en outre silencieusement dans la barre d’état et sur l’écran de verrouillage.</p>
@@ -497,14 +503,14 @@ a{color:var(--accent)}
       <li>La aplicación solicita permisos. Las <strong>notificaciones</strong> son necesarias; de lo contrario no se puede mostrar la alarma. Las <strong>alarmas exactas</strong> garantizan que la alarma llegue puntual; sin ellas puede retrasarse unos minutos (la aplicación lo indica). La <strong>alarma a pantalla completa</strong> (Android 14 y posteriores) hace que la alarma aparezca sobre la pantalla de bloqueo como un despertador. La <strong>ubicación aproximada</strong> es opcional (véase la sección 4).</li>
       <li>Si las alarmas quedan en silencio con «No molestar» o un modo de concentración: permita allí HOT-Rechner como excepción (Android: Ajustes → Modos o No molestar → Aplicaciones). La aplicación no anula por sí misma un modo silencioso.</li>
       <li>El idioma es por defecto el del teléfono (alemán, inglés, francés, español). Arriba hay un botón de idioma mientras no esté en marcha ningún temporizador.</li>
+      <li><strong>Configuración inicial:</strong> Después, una página pregunta una sola vez cuatro cosas: categoría de aeronave (sin preselección), tablas FAA o Transport Canada, y °C o °F (en EE. UU. se propone °F). Todo se puede cambiar después; quien ya eligió una categoría no ve la página.</li>
     </ol>
 
     <h2>3. El procedimiento en breve</h2>
     <ol>
       <li>Toca <strong>«Inicio del fluido ahora»</strong> cuando empieza la última aplicación de fluido (en dos pasos: el segundo). Después puedes elegir la HOT con calma.</li>
       <li><strong>Tarjeta Tiempo</strong>: aeródromo y METAR, precipitación o escarcha, temperatura exterior (OAT).</li>
-      <li><strong>Tarjeta Aeronave</strong>: elegir la categoría y, si hace falta, el interruptor de flaps/slats.</li>
-      <li><strong>Tarjeta Fluido</strong>: elegir fluido y concentración.</li>
+      <li><strong>Fluido y aeronave</strong>: en la lista «Datos – compruébelos» toque la línea Fluido (fluido y concentración) o Aeronave (categoría, tablas, flaps/slats). El dato se abre como una ventana desde abajo; «Listo» la cierra.</li>
       <li>Leer el <strong>resultado</strong>: la barra inferior muestra el límite inferior y superior de la HOT. «Detalles» abre el resultado completo.</li>
       <li><strong>«Aplicar HOT al temporizador»</strong>: el temporizador cuenta hasta el siguiente límite y da la alarma.</li>
     </ol>
@@ -528,7 +534,7 @@ a{color:var(--accent)}
     <p>La unidad se puede cambiar entre °C y °F. Como confundir la unidad es peligroso, aparece un cuadro de diálogo grande con la OAT convertida. Solo se cierra con «Entendido» o «Deshacer». Compruebe que, a partir de ahora, cada temperatura se introduce en la nueva unidad.</p>
 
     <h2>5. Aeronave</h2>
-    <p>Elija la <strong>categoría del ensayo aerodinámico</strong>: High, Middle o Low (Vr ≥ 100 / 80 / 60 kt). La categoría indica a partir de qué velocidad de rotación se ensayó el fluido; los rangos se solapan, y un valor de baja velocidad vale también para aeronaves más rápidas. Los valores en nudos son orientativos; las tablas de la FAA no los dan. <strong>Prevalecen los datos del fabricante de la aeronave; en caso de duda, Low Speed</strong> (así lo indica la FAA). Tras la primera elección, la tarjeta se reduce a una línea; con «✎ cambiar» se vuelve a abrir.</p>
+    <p>Elija la <strong>categoría del ensayo aerodinámico</strong>: High, Middle o Low (Vr ≥ 100 / 80 / 60 kt). La categoría indica a partir de qué velocidad de rotación se ensayó el fluido; los rangos se solapan, y un valor de baja velocidad vale también para aeronaves más rápidas. Los valores en nudos son orientativos; las tablas de la FAA no los dan. <strong>Prevalecen los datos del fabricante de la aeronave; en caso de duda, Low Speed</strong> (así lo indica la FAA). Se abre desde la lista «Datos – compruébelos» (línea Aeronave); aparece como una ventana desde abajo y «Listo» la cierra.</p>
     <p><strong>Flaps/slats extendidos antes del deshielo:</strong> este interruptor está siempre visible porque se decide de nuevo en cada deshielo. Si está activado, la aplicación reduce los tiempos máximos de eficacia y los tiempos de tolerancia al 76 % (Apéndice A). Se aplican los tiempos normales si los flaps/slats se extienden tan cerca de la salida como lo permita la seguridad.</p>
     <p>Con Pro, la tarjeta de aeronave contiene además el interruptor «Mostrar DSHOT» (sección 9).</p>
 
@@ -553,7 +559,7 @@ a{color:var(--accent)}
 
     <h2>7. Leer el resultado</h2>
     <p>La tarjeta de resultado muestra el tiempo máximo de eficacia como un <strong>intervalo con límite inferior y límite superior</strong> en horas:minutos. El límite inferior vale para la intensidad de precipitación más fuerte y el superior para la más débil de esa intensidad. Debajo figura la fuente (tabla FAA y página). En el caso de la escarcha, y cuando solo existe un valor, hay un único límite.</p>
-    <p>Encima del resultado está la tarjeta <strong>«Datos – compruébelos»</strong> con todo en lo que se basa la HOT: aeródromo, tiempo, OAT, fluido, concentración, aeronave, flaps/slats. <strong>Toca una línea y la aplicación salta al dato correspondiente</strong> si algo no cuadra. Echa este vistazo a la tarjeta antes de fiarte del tiempo.</p>
+    <p>En la vista inicial, bajo el tiempo, está la lista <strong>«Datos – compruébelos»</strong> con todo en lo que se basa la HOT: aeródromo, tiempo, OAT, fluido, concentración, aeronave, flaps/slats. <strong>Toca una línea y la aplicación abre el dato correspondiente</strong> si algo no cuadra. Echa este vistazo a la tarjeta antes de fiarte del tiempo.</p>
     <p><strong>Mensajes en lugar de un tiempo:</strong> si no hay tiempo, la aplicación dice por qué, p. ej. no hay HOT para nieve fuerte, hielo granulado, lluvia engelante moderada/fuerte o granizo; no hay HOT a 0 °C o menos para determinadas condiciones; temperatura o concentración que no figuran en la tabla; fluido no ensayado («N/A»). Entonces rige: <strong>no hay HOT disponible, no estimar.</strong></p>
     <p>La <strong>LOUT</strong> (Lowest Operational Use Temperature) es la temperatura exterior más baja a la que se puede usar el fluido para su categoría de aeronave. Si la OAT está por debajo, la aplicación muestra un aviso en rojo: <strong>no usar este fluido</strong>. Los avisos de LOUT son siempre gratuitos. Con «ⓘ LOUT» se ve la explicación.</p>
     <p><strong>¿De dónde viene la LOUT?</strong> Figura en las directrices de la FAA y procede del fabricante del fluido, por separado para cada fluido, concentración y categoría de aeronave (High, Middle, Low):</p>
@@ -587,6 +593,8 @@ a{color:var(--accent)}
       <li><strong>rojo:</strong> HOT superado – comprobación de contaminación o nuevo deshielo</li>
     </ul>
     <p>Mientras no haya aplicado todavía ningún HOT, solo corre el tiempo desde el inicio del fluido.</p>
+    <p>El color nunca es la única señal: verde y amarillo aparecen además como una palabra corta junto a la hora de inicio («dentro del HOT», «entre los límites»); rojo y «sin HOT» muestran una frase completa.</p>
+    <p><strong>Actualización o fallo:</strong> El temporizador es una hora de inicio guardada y las alarmas están programadas en el sistema. Tras una actualización o un fallo, el temporizador sigue; la aplicación vuelve a programar las alarmas al iniciar. Si la aplicación Android se detuvo por un fallo, ofrece enviar un breve informe.</p>
     <p>El botón «Aplicar HOT al temporizador» solo aparece cuando la HOT calculada difiere de la del temporizador. Si las condiciones cambian, la barra de resultado también lo avisa (sección 3).</p>
     <h3>Alarmas</h3>
     <p>Con intervalo: preaviso <strong>5 minutos antes del límite inferior</strong>, alarma en el límite <strong>inferior</strong> y alarma continua en el límite <strong>superior</strong> («HOT VENCIDO»). Con un solo valor (p. ej. escarcha): preaviso 5 minutos antes y «HOT VENCIDO» al expirar. Las alarmas funcionan también con la aplicación cerrada y el teléfono bloqueado; al expirar aparece, si está permitido, una alarma roja a pantalla completa con «OK» y «Abrir la app». La cuenta atrás se muestra además en silencio en la barra de estado y en la pantalla de bloqueo.</p>
