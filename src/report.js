@@ -150,7 +150,7 @@ async function mail(env, r, pics) {
 }
 
 /** One mail through Brevo; throws with the HTTP status if Brevo refuses it (e.g. expired key = 401). */
-async function brevo(env, msg) {
+export async function brevo(env, msg) {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },

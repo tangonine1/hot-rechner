@@ -1,5 +1,5 @@
 // HOT-Rechner – counts the devices of a company licence (Firmenversion), takes problem reports from the app
-// (POST /api/report, see report.js) and answers FAQ questions (POST /api/ask, see ask.js). Static files: ./public.
+// (POST /api/report, see report.js), counts anonymous app usage (POST /api/count, see stats.js) and answers FAQ questions (POST /api/ask, see ask.js). Static files: ./public.
 //
 // POST /api/fleet/activate {id, device}  -> 200 {used, seats} | 409 full | 404 unknown licence
 // POST /api/fleet/release  {id, device}  -> 200
@@ -11,6 +11,7 @@
 
 import { handleAsk } from "./ask.js";
 import { handleReport, monthlyCheck, reportStatus } from "./report.js";
+import { handleCount, weeklyStats } from "./stats.js";
 
 const STALE = 60 * 24 * 3600 * 1000;
 const json = (body, status = 200) =>
@@ -24,9 +25,10 @@ async function seatsFor(env, id) {
 }
 
 export default {
-  // Cron (wrangler.jsonc "triggers"): monthly test mail of the problem report system
+  // Cron (wrangler.jsonc "triggers"): monthly test mail of the problem report system, weekly usage counts
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(monthlyCheck(env));
+    if (event.cron === "0 7 * * 1") ctx.waitUntil(weeklyStats(env));
+    else ctx.waitUntil(monthlyCheck(env));
   },
 
   async fetch(request, env) {
@@ -34,6 +36,7 @@ export default {
     if (url.pathname === "/api/ask") return handleAsk(request, env);
     if (url.pathname === "/api/report") return handleReport(request, env);
     if (url.pathname === "/api/report/status") return reportStatus(env);
+    if (url.pathname === "/api/count") return handleCount(request, env);
     if (!url.pathname.startsWith("/api/fleet/")) return env.ASSETS.fetch(request);
     if (request.method !== "POST") return json({ error: "method" }, 405);
 
