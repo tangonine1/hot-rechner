@@ -9,7 +9,7 @@
 import { brevo } from "./report.js";
 
 const EVENTS = new Set(["open", "paywall", "buy_start", "buy_done"]);
-const SOURCES = new Set(["fluid", "type3", "dshot", "log", "snowtam", "badge", "banner", "fleet", "other"]);
+const SOURCES = new Set(["fluid", "type3", "dshot", "log", "snowtam", "badge", "banner", "fleet", "data", "other"]);
 const PLATFORMS = new Set(["android", "ios"]);
 const PLANS = new Set(["year", "month"]);
 const TTL = 400 * 24 * 3600;
