@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HOT-Rechner – Infoblatt für Flugbetriebe</title>
-<meta name="description" content="Fakten für Flugbetriebe, die den HOT-Rechner für ihr Enteisungsverfahren und ihr EFB-Programm bewerten: Zertifizierungsstatus, Datenquellen, Prüfung, Grenzen und Rückfallebene.">
+<meta name="description" content="Fakten für Flugbetriebe, die den HOT-Rechner für ihr Enteisungsverfahren und ihr EFB-Programm bewerten: Zertifizierungsstatus, FAA- oder Transport-Canada-Tabellen, Datenquellen, Prüfung, Aktualisierung, Grenzen und Rückfallebene.">
 <style>
 /* Same night-ramp look as the start page. The print rules at the end turn it into a plain black-on-white sheet:
    the PDF offered for download is this page printed. */
@@ -92,6 +92,8 @@ footer p{margin:0 0 6px}
 </style>
 <link rel="alternate" hreflang="en" href="https://hot.emb500.de/operators/">
 <link rel="alternate" hreflang="de" href="https://hot.emb500.de/flugbetriebe/">
+<link rel="alternate" hreflang="fr" href="https://hot.emb500.de/exploitants/">
+<link rel="alternate" hreflang="es" href="https://hot.emb500.de/operadores/">
 </head>
 <body>
 <div class="wrap">
@@ -102,6 +104,8 @@ footer p{margin:0 0 6px}
       <a href="/anleitung/">Anleitung</a>
       <a href="/datenschutz/">Datenschutz</a>
       <a href="/operators/" hreflang="en" lang="en">English</a>
+      <a href="/exploitants/" hreflang="fr" lang="fr">Français</a>
+      <a href="/operadores/" hreflang="es" lang="es">Español</a>
     </nav>
   </header>
 
@@ -112,8 +116,8 @@ footer p{margin:0 0 6px}
 
     <p class="status"><strong>Zertifizierungsstatus:</strong> Die App ist nicht zertifiziert, und für Holdover-Time-Apps gibt es kein Zertifizierungsverfahren. Sie ersetzt weder die offiziellen Guidelines noch die genehmigten Verfahren des Betreibers. Dieses Blatt liefert dem Betreiber die Fakten, um die App für sein eigenes Enteisungs- und EFB-Programm zu bewerten.</p>
 
-    <a class="dl" href="HOT-Rechner-Infoblatt-fuer-Flugbetriebe.pdf" download>Als PDF herunterladen <small>4 Seiten</small></a>
-    <p class="asof">Stand: 16. November 2026 · Appdaten: Winter 2026-2027</p>
+    <a class="dl" href="HOT-Rechner-Infoblatt-fuer-Flugbetriebe.pdf" download>Als PDF herunterladen <small>5 Seiten</small></a>
+    <p class="asof">Stand: 29. November 2026 · Appdaten: Winter 2026-2027</p>
 
     <section>
       <h2>Zertifizierung und Genehmigung</h2>
@@ -144,15 +148,16 @@ footer p{margin:0 0 6px}
 
     <section>
       <h2>Datenquellen</h2>
-      <p>Alle Werte stammen aus zwei offiziellen Veröffentlichungen für die laufende Saison.</p>
+      <p>Alle Werte stammen aus drei offiziellen Veröffentlichungen für die laufende Saison. Der Pilot wählt, ob die App mit den Holdover-Tabellen der FAA oder von Transport Canada arbeitet.</p>
       <div class="scroll"><table>
         <thead><tr><th>Inhalt</th><th>Dokument</th><th>Ausgabe</th></tr></thead>
         <tbody>
           <tr><td>Holdover Times, Allowance Times, Frost, LOUT, Anwendung der Enteisungsmittel</td><td>FAA Holdover Time Guidelines Winter 2026-2027</td><td>Original Issue, 11. August 2026</td></tr>
+          <tr><td>Holdover Times in der Fassung von Transport Canada (statt FAA wählbar)</td><td>Transport Canada Holdover Time (HOT) Guidelines Winter 2026-2027</td><td>Original Issue, 11. August 2026</td></tr>
           <tr><td>Gradspezifische Holdover Times für Schnee</td><td>Transport Canada Degree-Specific Holdover Times (DSHOT) Winter 2026-2027</td><td>Original Issue, 11. August 2026</td></tr>
         </tbody>
       </table></div>
-      <p>Die App enthält 51 Holdover-Tabellen: Enteisungsmittel Typ I, II, III und IV, generisch und produktspezifisch, dazu Appendix A für vor dem Enteisen ausgefahrene Flaps und Slats. DSHOT-Daten sind für 49 Enteisungsmittel enthalten.</p>
+      <p>Die App enthält 51 Holdover-Tabellen: Enteisungsmittel Typ I, II, III und IV, generisch und produktspezifisch, dazu Appendix A für vor dem Enteisen ausgefahrene Flaps und Slats, jeweils in der Fassung der FAA und von Transport Canada. DSHOT-Daten sind für 49 Enteisungsmittel enthalten.</p>
     </section>
 
     <section>
@@ -167,13 +172,25 @@ footer p{margin:0 0 6px}
     </section>
 
     <section>
+      <h2>Tabellen der FAA oder von Transport Canada</h2>
+      <p>Der Pilot wählt, mit welchen Holdover-Time-Guidelines die App arbeitet: FAA (Voreinstellung) oder Transport Canada. Die Wahl ist kostenlos, bleibt gespeichert, und bei jedem Ergebnis steht, welche Tabellen gelten.</p>
+      <ul>
+        <li><strong>Nie automatisch:</strong> Die App schaltet nie von selbst um. An einem kanadischen Flugplatz (ICAO-Code beginnt mit C) schlägt sie Transport Canada nur vor; der Pilot entscheidet.</li>
+        <li><strong>Kennzeichnung:</strong> Jede Zeit aus den Tabellen von Transport Canada trägt „TC“, im Ergebnis, im Timer, in Benachrichtigungen, auf der Uhr und im Enteisungsprotokoll. Die Quellenangabe nennt Tabelle und Seite bei Transport Canada.</li>
+        <li><strong>Unterschiede:</strong> Die Tabellen von Transport Canada sind aufgebaut wie die der FAA, aber in 258 Zellen kürzer (oft auf 2:00 begrenzt), und die Tabelle zur Schneeintensität stuft Schnee in 3 Zellen strenger ein. Frost, Allowance Times, LOUT und die Liste der Typ-I-Mittel sind gleich.</li>
+        <li><strong>DSHOT</strong> funktioniert mit beiden gleich, begrenzt auf die Zelle der gerade gewählten Tabelle.</li>
+      </ul>
+      <p>Welche Tabellen gelten, legt das Enteisungsprogramm des Betreibers fest, nicht die App.</p>
+    </section>
+
+    <section>
       <h2>Prüfung und Tests</h2>
       <p>Kein Tabellenwert wird von Hand eingetragen, und keine Version wird ohne bestandenen vollständigen Testsatz veröffentlicht.</p>
       <ul>
-        <li><strong>Extraktion:</strong> Die Tabellen werden automatisch aus dem offiziellen FAA-Dokument und der DSHOT-Datenbank von Transport Canada gelesen.</li>
+        <li><strong>Extraktion:</strong> Die Tabellen werden automatisch aus den offiziellen Dokumenten der FAA und von Transport Canada und aus der DSHOT-Datenbank von Transport Canada gelesen.</li>
         <li><strong>Unabhängige Gegenprüfung:</strong> Ein zweites, getrenntes Verfahren liest dieselben Quellen, die beiden Ergebnisse werden verglichen.</li>
-        <li><strong>DSHOT:</strong> Die Werte werden aus den veröffentlichten Regressionskoeffizienten von Transport Canada neu berechnet und mit den FAA-Tabellen verglichen. Zeilen, die den FAA-Wert überschreiten würden, werden nicht verwendet.</li>
-        <li><strong>Automatisierte Tests:</strong> Mehr als 370.000 Testfälle vergleichen die Nachschlagelogik der App mit einer unabhängigen Referenzimplementierung. Die Android- und die iPhone-Version laufen mit denselben Testfällen.</li>
+        <li><strong>DSHOT:</strong> Die Werte werden aus den veröffentlichten Regressionskoeffizienten von Transport Canada neu berechnet und mit den Tabellen der FAA und von Transport Canada verglichen. Zeilen, die den Tabellenwert überschreiten würden, werden nicht verwendet.</li>
+        <li><strong>Automatisierte Tests:</strong> Je etwa 395.000 Testfälle für die Tabellen der FAA und von Transport Canada vergleichen die Nachschlagelogik der App mit einer unabhängigen Referenzimplementierung. Die Android- und die iPhone-Version laufen mit denselben Testfällen.</li>
         <li><strong>Freigabeschranke:</strong> Jede Version wird automatisch getestet; eine fehlgeschlagene Version wird nicht veröffentlicht.</li>
       </ul>
     </section>
@@ -185,14 +202,17 @@ footer p{margin:0 0 6px}
         <thead><tr><th>Funktion</th><th>Was die App tut</th><th>Was bei der Besatzung bleibt</th></tr></thead>
         <tbody>
           <tr><td>Holdover-Time-Abfrage</td><td>Zeigt den veröffentlichten Zeitbereich für das gewählte Enteisungsmittel, die Temperatur und den Niederschlag</td><td>Produkt, Mischung und tatsächliche Bedingungen bestätigen</td></tr>
-          <tr><td>METAR-Import</td><td>Liest Temperatur, Sicht und Niederschlag aus dem METAR und leitet die Schneeintensität aus der FAA-Sichttabelle ab</td><td>Mit ATIS und dem tatsächlichen Niederschlag abgleichen; ein METAR kann veraltet sein</td></tr>
+          <tr><td>Wahl der Tabellen</td><td>FAA oder Transport Canada, vom Piloten gewählt; Zeiten von Transport Canada sind mit „TC“ gekennzeichnet</td><td>Die Tabellen verwenden, die das Programm des Betreibers vorschreibt</td></tr>
+          <tr><td>METAR-Import</td><td>Liest Temperatur, Sicht und Niederschlag aus dem METAR und leitet die Schneeintensität aus der Sichttabelle der gewählten Guidelines ab</td><td>Mit ATIS und dem tatsächlichen Niederschlag abgleichen; ein METAR kann veraltet sein</td></tr>
           <tr><td>LOUT-Warnung</td><td>Warnt, wenn die Außentemperatur unter der niedrigsten Einsatztemperatur (LOUT) des Enteisungsmittels liegt</td><td>Das tatsächlich angewendete Mittel bestätigen</td></tr>
-          <tr><td>Timer und Alarm</td><td>Zählt ab Beginn der Anwendung und alarmiert an der unteren und oberen Grenze, auch bei gesperrtem Bildschirm</td><td>Telefoneinstellungen wie der Stummmodus können Alarme unterdrücken</td></tr>
+          <tr><td>Timer und Alarm</td><td>Zählt ab Beginn der Anwendung und alarmiert an der unteren und oberen Grenze, auch bei gesperrtem Bildschirm. Läuft nach App-Update oder Absturz weiter, die Alarme werden neu eingeplant. Der Status steht nie nur als Farbe, sondern auch als Wort</td><td>Telefoneinstellungen wie der Stummmodus können Alarme unterdrücken</td></tr>
+          <tr><td>Eingaben prüfen</td><td>Zeigt vor dem Ergebnis alle Eingaben als Liste (Flugplatz, Wetter, OAT, Fluid, Flugzeug, Tabellen, Flaps/Slats); ein Tipp öffnet die Eingabe</td><td>Die Liste prüfen, bevor man sich auf die Zeit verlässt; Erst-Einrichtung (Kategorie ohne Vorauswahl) bestätigen</td></tr>
           <tr><td>Typ-I-Mischungsprüfung</td><td>Prüft den Gefrierpunkt-Puffer von 10 °C</td><td>Den vom Enteisungsdienstleister gemeldeten Gefrierpunkt verwenden</td></tr>
           <tr><td>DSHOT</td><td>Zeigt gradspezifische Zeiten für Schnee, nachdem der Nutzer einen Hinweis bestätigt hat</td><td>Nur verwenden, wenn im Programm des Betreibers genehmigt</td></tr>
           <tr><td>Enteisungsprotokoll</td><td>Erfasst Zeit, Flughafen, METAR und Holdover Time; Export als PDF</td><td>Kein offizieller Nachweis, sofern der Betreiber ihn nicht als solchen festlegt</td></tr>
         </tbody>
       </table></div>
+      <p><strong>Flottenversion:</strong> Für Betreiber mit Firmenlizenz kann die App auf Anfrage so eingerichtet werden, dass sie nur die vom Betreiber freigegebenen Enteisungsmittel zur Auswahl anbietet.</p>
     </section>
 
     <section>
@@ -207,10 +227,12 @@ footer p{margin:0 0 6px}
 
     <section>
       <h2>Datenschutz und Verbindungen</h2>
-      <p>Die App braucht kein Benutzerkonto und enthält keine Werbung, keine Analyse- und keine Tracking-Dienste. Der Anbieter betreibt keinen Server und erhält keine personenbezogenen Daten der Nutzer.</p>
+      <p>Die App braucht kein Benutzerkonto und enthält keine Werbung, keine Analyse- und keine Tracking-Dienste. Der Anbieter erhält keine personenbezogenen Daten der Nutzer, außer dem, was ein Nutzer mit „Fehler melden“ selbst absendet.</p>
       <ul>
         <li><strong>Nur auf dem Gerät gespeichert:</strong> Einstellungen, zuletzt verwendete Flughäfen und Enteisungsmittel, der laufende Timer und das Enteisungsprotokoll.</li>
         <li><strong>Wetterabfrage:</strong> Die App ruft das METAR direkt von aviationweather.gov (US National Weather Service) ab. Übertragen werden nur ICAO-Codes.</li>
+        <li><strong>Tabellenprüfung:</strong> Die App ruft von hot.emb500.de eine kleine signierte Datei ab, die die aktuellen Ausgaben der FAA und von Transport Canada nennt. Über Nutzer oder Gerät wird nichts übertragen.</li>
+        <li><strong>Fehler melden (freiwillig):</strong> Der Nutzer entscheidet, was gesendet wird. Eine Kopie kann an eine Adresse des Betreibers gehen, zum Beispiel an den EFB-Administrator.</li>
         <li><strong>Standort (optional):</strong> Wird auf dem Gerät genutzt, um den nächsten Flughafen zu finden. Die Position wird weder gespeichert noch übertragen.</li>
         <li><strong>Abonnement:</strong> Abwicklung über Google Play oder den Apple App Store.</li>
       </ul>
@@ -220,10 +242,12 @@ footer p{margin:0 0 6px}
 
     <section>
       <h2>Aktualisierung und Änderungsmanagement</h2>
-      <p>Die Tabellen werden einmal pro Saison aus den neuen Veröffentlichungen der FAA und von Transport Canada neu aufgebaut, mit denselben Extraktions- und Prüfschritten.</p>
+      <p>Die Tabellen werden aus jeder neuen Veröffentlichung der FAA und von Transport Canada neu aufgebaut, zu Saisonbeginn und nach jeder Revision, mit denselben Extraktions- und Prüfschritten.</p>
       <ul>
         <li><strong>Datenstand in der App:</strong> Quelldokument, Ausgabe und Datum werden in der App angezeigt; der Nutzer bestätigt den Haftungshinweis für jede neue Saison erneut.</li>
-        <li><strong>Veraltete Daten:</strong> Die App warnt, wenn eine neue FAA-Ausgabe fällig ist, und kennzeichnet die Tabellen nach Saisonende als veraltet.</li>
+        <li><strong>Neue Ausgaben:</strong> Beim Start und höchstens alle 6 Stunden prüft die App online, ob die FAA oder Transport Canada eine neuere Ausgabe veröffentlicht hat, und zeigt allen Nutzern einen Hinweis, mit oder ohne Abonnement.</li>
+        <li><strong>Automatische Tabellen-Aktualisierung (Pro):</strong> Neue Tabellen werden erst verwendet, wenn die App Signatur, Prüfsumme und einen eingebauten Selbsttest mit mehreren tausend Referenzfällen bestanden hat. Schlägt eine Prüfung fehl, bleibt die App bei ihren eingebauten Tabellen. Die Tabellen der FAA und von Transport Canada werden beide aktuell gehalten, gleich welche gewählt ist.</li>
+        <li><strong>Veraltete Daten:</strong> Die App kennzeichnet die Tabellen nach Saisonende als veraltet.</li>
         <li><strong>App-Updates:</strong> immer kostenlos, neue Funktionen und Verbesserungen ohne Aufpreis.</li>
         <li><strong>Saison-Updates:</strong> Die Tabellen jeder neuen Saison gehören zum Pro-Abonnement.</li>
         <li><strong>Änderungsprotokoll:</strong> Eine Liste der Änderungen je Version ist beim Anbieter auf Anfrage erhältlich.</li>
@@ -236,11 +260,12 @@ footer p{margin:0 0 6px}
       <p>Diese Schritte sind ein Vorschlag; maßgeblich sind die eigenen Verfahren des Betreibers und die Vorgaben seiner Behörde.</p>
       <ol>
         <li>Die App im Enteisungsprogramm als Hilfsmittel zur Ermittlung von Holdover Times beschreiben, mit den offiziellen Tabellen als Referenz und Rückfallebene.</li>
+        <li>Festlegen, ob die Besatzungen die Tabellen der FAA oder von Transport Canada verwenden.</li>
         <li>Die App im EFB-Programm bewerten und einstufen, anhand dieses Blatts und der Anleitung.</li>
         <li>Eine Stichprobe von Ergebnissen mit den offiziellen Tabellen vergleichen und dokumentieren.</li>
         <li>Entscheiden, ob DSHOT verwendet wird, und die dafür nötige Genehmigung einholen.</li>
         <li>Besatzungen zu Nutzung, Grenzen und Rückfallebene einweisen.</li>
-        <li>Festlegen, wie die App zu Beginn jeder Saison aktuell gehalten wird.</li>
+        <li>Festlegen, wie die App aktuell gehalten wird, zu Beginn jeder Saison und nach Revisionen.</li>
       </ol>
       <p class="screenonly">Die <a href="/anleitung/">Anleitung</a> erklärt jede Funktion Schritt für Schritt.</p>
       <p class="printonly">Anleitung: hot.emb500.de/anleitung</p>
@@ -266,7 +291,7 @@ footer p{margin:0 0 6px}
   </main>
 
   <footer>
-    <p><strong>GMA Aviation Services</strong> · hot.emb500.de/flugbetriebe · Stand: 16. November 2026</p>
+    <p><strong>GMA Aviation Services</strong> · hot.emb500.de/flugbetriebe · Stand: 29. November 2026</p>
     <p class="screenonly"><a href="/">Start</a> · <a href="/datenschutz/">Datenschutzerklärung</a> · <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a> · Keine Verbindung zur FAA, zu Transport Canada oder zur EASA. Diese Seite setzt keine Cookies. Aufrufe werden mit Cloudflare Web Analytics ohne Cookies gezählt (siehe Datenschutzerklärung).</p>
     <p class="printonly">Der HOT-Rechner ist ein Nachschlagehilfsmittel. Er ersetzt weder die offiziellen Guidelines noch die genehmigten Verfahren des Betreibers. Keine Verbindung zur FAA, zu Transport Canada oder zur EASA.</p>
   </footer>
