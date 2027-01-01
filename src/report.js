@@ -28,6 +28,18 @@ const json = (body, status = 200) =>
 
 const str = (v, max) => (v == null ? null : String(v).slice(0, max));
 
+// Flat text map from the app ("eingaben", "flughafen"): at most 20 entries, short keys, values as text.
+// Older app versions do not send them: then null. Airport/METAR only arrive if the pilot ticked the box.
+function flatMap(o, maxVal) {
+  if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+  const out = {};
+  for (const [k, v] of Object.entries(o).slice(0, 20)) {
+    if (v == null || typeof v === "object") continue;
+    out[String(k).replace(/[^\w.-]/g, "").slice(0, 30) || "?"] = String(v).slice(0, maxVal);
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 async function sha(s) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
@@ -81,6 +93,8 @@ export async function handleReport(request, env) {
       dshot_min: Number.isInteger(b.berechnung.dshot_min) ? b.berechnung.dshot_min : null,
       dshot_max: Number.isInteger(b.berechnung.dshot_max) ? b.berechnung.dshot_max : null,
       hinweis: str(b.berechnung.hinweis, 200),
+      eingaben: flatMap(b.berechnung.eingaben, 100),
+      flughafen: flatMap(b.berechnung.flughafen, 1000),
     } : null,
     art: b.art, wert_papier: str(b.wert_papier, 40), auswirkung: b.auswirkung,
     beschreibung: str(b.beschreibung, 4000), sicherheitsereignis: b.sicherheitsereignis === true,
@@ -123,6 +137,8 @@ function mailText(r) {
     `App ${r.plattform || ""} ${r.app_version || ""} · ${r.geraet || ""}`,
     `Daten ${r.daten_hot || "–"} / ${r.daten_dshot || "–"}`,
     c && c.zusammenfassung ? `Berechnung: ${c.zusammenfassung}` : null,
+    c && c.eingaben ? `Eingaben: ${Object.entries(c.eingaben).map(([k, v]) => `${k}=${v}`).join(", ")}` : null,
+    c && c.flughafen ? `Flughafen/METAR (von der Crew mitgesendet):\n${Object.entries(c.flughafen).map(([k, v]) => `  ${k}: ${v}`).join("\n")}` : null,
     r.wert_papier ? `Wert laut Papierliste: ${r.wert_papier} min` : null,
     r.anhaenge.length ? `Anhänge: ${r.anhaenge.map((a) => a.typ).join(", ")} (im Anhang dieser E-Mail)` : null,
     "",
